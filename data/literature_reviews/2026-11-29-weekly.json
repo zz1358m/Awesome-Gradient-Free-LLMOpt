@@ -1,0 +1,401 @@
+{
+  "automation_id": "9-00-asia-shanghai-arxiv-openreview-ai-ml-n-2",
+  "checked_at": "2026-11-29T14:06:55Z",
+  "window": {
+    "start": "2026-11-22T14:06:55Z",
+    "end": "2026-11-29T14:06:55Z"
+  },
+  "base_commit": "6eb75f86a92209f61c5f35a914c037c4b7f52735",
+  "rows": [
+    {
+      "id": "2611.33973",
+      "category": "related_agent_training",
+      "description_zh": "Kolpona用闭式神经元编程持久修改语言模型MLP，再结合RTL编译、仿真及推理时选择；参数编辑阶段无梯度。保留依据是权重修改，完整框架的增益不能全归因于神经元编辑。",
+      "description_en": "Kolpona persistently edits LM MLP neurons in closed form, then combines the edited model with RTL tools and inference-time selection. Editing is gradient-free; full-framework gains must be separated from weight-edit gains.",
+      "method": "以激活均值差等闭式计算设置MLP触发、读取和写入向量，并用成对测试接受修改。",
+      "backpropagation": "所提神经元编辑不反传；推理时工具循环不构成新的参数训练。",
+      "persistent_parameters": "是，4B模型覆盖低激活MLP神经元的gate/up/down向量；27B方案扩展MLP神经元宽度。",
+      "relevance": "高关联：直接语言模型参数编辑，非ES或有限差分优化器。",
+      "uncertainties": "模型宽度扩展的成本、编辑与推理选择各自贡献、练习题接受测试及跨任务保持需复核。未独立复现；代码实现和会议录用待核实。",
+      "title": "Kolpona: An Agentic Framework with Gradient-Free Neuron Programming for RTL Generation",
+      "authors": [
+        "Musa Tur Farazi",
+        "Md Nasir Uddin",
+        "Soumik Bhattacharjee",
+        "Tishna Sabrina",
+        "Chowdhury Mohammad Rakin Haider"
+      ],
+      "arxiv_v1": "2026-11-25T08:34:49Z",
+      "date": "2026-11-25",
+      "url": "https://arxiv.org/abs/2611.33973",
+      "first_public": null,
+      "sources": [
+        "https://arxiv.org/abs/2611.33973",
+        "https://arxiv.org/html/2611.33973v1"
+      ],
+      "publication_status": "arXiv preprint; earlier cross-platform release and acceptance unverified",
+      "decision": "included",
+      "key": "review202611291"
+    },
+    {
+      "id": "2611.34612",
+      "category": "related_hybrid",
+      "description_zh": "FWSP用确定性前向探测、定位、闭式算子和成对验证持久修复模型，包括语言模型读出层与时间步偏置；另有定位后LoRA训练分支，不能将全篇称为纯梯度无关。",
+      "description_en": "FWSP uses deterministic forward probing, localization, closed-form operators and paired verification for persistent model edits, including LM readouts and time-step biases. Its localized-LoRA extension uses gradients and is explicitly hybrid.",
+      "method": "协方差白化、保护子空间读出更新、闭式分层修复和成对验证。",
+      "backpropagation": "闭式FWSP编辑无需反传；FWSP后接局部LoRA的分支依赖反传。",
+      "persistent_parameters": "是，目标模型读出权重、时间步偏置或局部权重；混合分支还训练LoRA。",
+      "relevance": "高关联：语言模型闭式编辑与梯度适配边界。",
+      "uncertainties": "验证筛选后的子集结果、校准与测试隔离、输出层解绑定开销和跨模型边界需复核。未独立复现；代码实现和会议录用待核实。",
+      "title": "Do We Really Need an LLM for Weight-Space Programming? A Deterministic Forward-Only Paradigm and Its Capability Boundaries",
+      "authors": [
+        "Lin Yao"
+      ],
+      "arxiv_v1": "2026-11-25T16:01:05Z",
+      "date": "2026-11-25",
+      "url": "https://arxiv.org/abs/2611.34612",
+      "first_public": null,
+      "sources": [
+        "https://arxiv.org/abs/2611.34612",
+        "https://arxiv.org/html/2611.34612v1"
+      ],
+      "publication_status": "arXiv preprint; earlier cross-platform release and acceptance unverified",
+      "decision": "included",
+      "key": "review202611292"
+    },
+    {
+      "id": "2611.31715",
+      "category": "related_agent_training",
+      "description_zh": "固定语言模型智能体直接改写pi0.5动作专家的近静默神经元，写入特定失败状态下的纠正动作；无梯度更新，视觉语言骨干保持冻结。只验证模拟环境中的针对性修复。",
+      "description_en": "A fixed LM agent rewrites near-silent neurons in the pi0.5 action expert to trigger specified corrective motions. Persistent edits use no gradients and leave the vision-language backbone frozen; evidence is targeted simulation repair.",
+      "method": "动作专家近静默神经元的状态触发闭式权重编程。",
+      "backpropagation": "本次编辑无监督微调、强化学习或梯度更新；部分起始策略此前已微调。",
+      "persistent_parameters": "是，动作专家末层近静默神经元的连接；语言骨干及编辑器不更新。",
+      "relevance": "中高：VLA动作侧持久权重修复，非语言骨干训练。",
+      "uncertainties": "arXiv条目题名与PDF题名不同；PDF为Weight-Space Programming for Targeted Repair of Robot Foundation Models。真实机器人迁移、故障选择与保持范围待核实。未独立复现；代码实现和会议录用待核实。",
+      "pdf": true,
+      "title": "Sparks of Weight-Space Programming for Robot Foundation Models",
+      "authors": [
+        "Kyle Coelho",
+        "Eugen Solowjow"
+      ],
+      "arxiv_v1": "2026-11-24T00:11:28Z",
+      "date": "2026-11-24",
+      "url": "https://arxiv.org/abs/2611.31715",
+      "first_public": null,
+      "sources": [
+        "https://arxiv.org/abs/2611.31715",
+        "https://arxiv.org/pdf/2611.31715"
+      ],
+      "publication_status": "arXiv preprint; earlier cross-platform release and acceptance unverified",
+      "decision": "included",
+      "key": "review202611293"
+    },
+    {
+      "id": "2611.33031",
+      "category": "related_agent_training",
+      "description_zh": "让固定语言模型直接读取小型CNN权重文本并输出4比特权重，借舍入误差抵消修复量化损失；无工具、数据或推理查询。目标为视觉CNN，非语言模型权重训练。",
+      "description_en": "Fixed LMs read a small CNN's weights as text and emit repaired 4-bit weights using rounding-error compensation, without tools, data or inference queries. Persistent vision-network editing, not LM-weight training.",
+      "method": "整数权重推理、卷积核内舍入误差平衡和直接量化权重构造。",
+      "backpropagation": "所提语言模型写权重流程无反传；AdaRound等为独立对照。",
+      "persistent_parameters": "是，约2万参数CNN的量化权重与量化尺度；语言编辑器固定。",
+      "relevance": "中：语言模型驱动的量化网络参数修复。",
+      "uncertainties": "仅小型CIFAR-10网络，分层作答与完整网络作答预算、依赖任务描述程度和大模型可扩展性待核实。未独立复现；代码实现和会议录用待核实。",
+      "pdf": true,
+      "code": "https://github.com/urbste/weight-space-programming-ptq",
+      "title": "Can a Frontier LLM Repair a Quantized Network by Tool-Free Weight-Space Programming?",
+      "authors": [
+        "Steffen Urban"
+      ],
+      "arxiv_v1": "2026-11-24T17:43:09Z",
+      "date": "2026-11-24",
+      "url": "https://arxiv.org/abs/2611.33031",
+      "first_public": null,
+      "sources": [
+        "https://arxiv.org/abs/2611.33031",
+        "https://arxiv.org/pdf/2611.33031"
+      ],
+      "publication_status": "arXiv preprint; earlier cross-platform release and acceptance unverified",
+      "decision": "included",
+      "key": "review202611294"
+    },
+    {
+      "id": "2611.34711",
+      "category": "related_agent_training",
+      "description_zh": "Spec2Weights让固定语言模型按规范直接构造小型神经网络权重，再以浮点误差界、枚举、SMT和归纳证明限定域内的精确性；写权重不使用梯度，目标并非语言模型。",
+      "description_en": "Fixed LMs construct persistent small-network weights from specifications; float-safety bounds, enumeration, SMT and induction certify exactness on stated domains. No gradient construction; targets are not language models.",
+      "method": "规范到权重的直接构造、浮点安全证书与形式验证。",
+      "backpropagation": "权重构造无梯度；梯度下降为独立对照，不能据有限函数族声称普遍训练不可能。",
+      "persistent_parameters": "是，固定架构MLP/CNN/RNN/GNN的全部权重和偏置；编辑器固定。",
+      "relevance": "中：语言模型直接构造神经参数及其验证。",
+      "uncertainties": "证明的数值格式、运算顺序与输入域假设，以及证书和仅测试通过的区别需复核；代码发布承诺待核实。未独立复现；代码实现和会议录用待核实。",
+      "title": "Spec2Weights: Certifying Networks that a Language Model Writes from a Specification",
+      "authors": [
+        "Soumik Bhattacharjee",
+        "Musa Tur Farazi",
+        "Md Nasir Uddin",
+        "Tishna Sabrina",
+        "Chowdhury Mohammad Rakin Haider"
+      ],
+      "arxiv_v1": "2026-11-25T17:05:38Z",
+      "date": "2026-11-25",
+      "url": "https://arxiv.org/abs/2611.34711",
+      "first_public": null,
+      "sources": [
+        "https://arxiv.org/abs/2611.34711",
+        "https://arxiv.org/html/2611.34711v1"
+      ],
+      "publication_status": "arXiv preprint; earlier cross-platform release and acceptance unverified",
+      "decision": "included",
+      "key": "review202611295"
+    },
+    {
+      "id": "2611.33339",
+      "category": "related_agent_training",
+      "description_zh": "TWS用固定语言模型检查视频语言模型权重与激活，定位时间戳格式错误并持久修补局部权重；无需反传。其主要贡献是故障诊断，效果需与输出格式规则和LoRA比较。",
+      "description_en": "Fixed LM editors diagnose timestamp failures in video-language models and persistently patch local weights without backpropagation. The focus is diagnosis; gains must be compared with output-format rules and LoRA.",
+      "method": "前向激活诊断、受保护方向的局部低秩权重修补。",
+      "backpropagation": "编辑协议禁止反传，允许监督闭式拟合；LoRA为独立一阶对照。",
+      "persistent_parameters": "是，TimeLens-8B及Qwen3-VL-8B的局部MLP等权重；每种编辑的完整张量列表待实现复核。",
+      "relevance": "中高：直接视频语言模型参数修复，非提示词搜索。",
+      "uncertainties": "输出小数点/分隔符修复与能力增益的区别、时间戳字幕副作用、基于真值筛选故障的偏差需复核。未独立复现；代码实现和会议录用待核实。",
+      "title": "Temporal Weight Surgery: Repairing Video Grounding with LLM Editors",
+      "authors": [
+        "Ali Asgarov",
+        "Chris Thomas"
+      ],
+      "arxiv_v1": "2026-11-24T19:25:42Z",
+      "date": "2026-11-24",
+      "url": "https://arxiv.org/abs/2611.33339",
+      "first_public": null,
+      "sources": [
+        "https://arxiv.org/abs/2611.33339",
+        "https://arxiv.org/html/2611.33339v1"
+      ],
+      "publication_status": "arXiv preprint; earlier cross-platform release and acceptance unverified",
+      "decision": "included",
+      "key": "review202611296"
+    },
+    {
+      "id": "bajaj2026compile",
+      "title": "Compile, Learn, or Both? When Weight-Space Programming Helps, What It Breaks, and Why Combining It with LoRA Matters",
+      "authors": [
+        "Puneet Bajaj"
+      ],
+      "date": "2026-11-25",
+      "category": "related_hybrid",
+      "url": "https://puneetbajaj.dev/papers/compile-learn-or-both/",
+      "pdf_url": "https://puneetbajaj.dev/papers/compile-learn-or-both/compile-learn-or-both.pdf",
+      "first_public": null,
+      "description_zh": "比较语言模型直接权重编程与LoRA，并将非破坏性权重编辑作为LoRA起点；二者均持久改变目标语言模型参数，联合分支依赖梯度。工作论文v1.1.2日期为11月25日，首次公开时间待核实。",
+      "description_en": "Compares direct LM weight programming with LoRA and uses non-destructive programmed edits to initialize LoRA. Both change persistent target-LM parameters; the combined arm uses gradients. Working-paper v1.1.2 is dated November 25; earliest release is unverified.",
+      "method": "直接权重编辑、闭式表格记忆构造、随后LoRA训练。",
+      "backpropagation": "WSP编辑阶段无梯度；LoRA及联合训练阶段依赖反传。",
+      "persistent_parameters": "是，Qwen2.5-1.5B与SmolLM2-1.7B的编辑权重和LoRA适配参数；部分表格旁路须单独评价。",
+      "relevance": "中高：语言模型直接编辑与梯度学习的互补及破坏性边界。",
+      "uncertainties": "作者页确实存在，Zenodo DOI本次无法访问；更早版本日期、表格记忆的外推性、独立重复及发布状态待核实。未独立复现；代码实现和会议录用待核实。",
+      "kind": "date_unverified",
+      "sources": [
+        "https://puneetbajaj.dev/papers/compile-learn-or-both/",
+        "https://puneetbajaj.dev/papers/compile-learn-or-both/compile-learn-or-both.pdf"
+      ],
+      "publication_status": "author working paper v1.1.2; earliest release and DOI availability unverified",
+      "decision": "included",
+      "key": "review202611297"
+    }
+  ],
+  "duplicates": [
+    {
+      "id": "2611.28476",
+      "decision": "already_cataloged"
+    },
+    {
+      "id": "2611.30352",
+      "decision": "already_cataloged"
+    },
+    {
+      "id": "2611.32147",
+      "decision": "already_cataloged"
+    },
+    {
+      "id": "2611.29343",
+      "decision": "already_cataloged"
+    },
+    {
+      "id": "2611.29795",
+      "decision": "already_cataloged"
+    }
+  ],
+  "excluded_or_record_only": [
+    {
+      "id": "2611.33972",
+      "title": "Fine-Tuning Without Gradients? Closed-Form, LLM-Written Classifiers on a Frozen Encoder",
+      "authors": [
+        "Md Nasir Uddin",
+        "Musa Tur Farazi",
+        "Soumik Bhattacharjee",
+        "Tishna Sabrina",
+        "Chowdhury Mohammad Rakin Haider"
+      ],
+      "arxiv_v1": "2026-11-25T08:34:46Z",
+      "url": "https://arxiv.org/abs/2611.33972",
+      "decision": "excluded_user_prompt_scope",
+      "reason": "The original paper explicitly describes its core as prompt-based probing with LLM-written cloze templates and program selection. Closed-form heads are trained, but prompt-centered mechanism takes precedence under user scope; no blanket exclusion of closed-form work."
+    },
+    {
+      "title": "LLMs as Representation Generators for Gradient-Free Scientific Optimization: A Case Study in Battery Fast Charging",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13655265/",
+      "decision": "excluded_external_program_optimization",
+      "reason": "LLM generates/refines executable control protocols; no confirmed persistent neural-model parameter update. Old release, not a new weekly paper."
+    },
+    {
+      "url": "https://github.com/ulkuderner/weight-space-programming",
+      "decision": "record_only_tooling",
+      "reason": "Tooling/skill packaging of existing research; not a verified new paper."
+    },
+    {
+      "url": "https://github.com/mfaseehuddin/wsp",
+      "decision": "record_only_project",
+      "reason": "Original experimental repository lead; no verified new scholarly paper/date."
+    }
+  ],
+  "counts": {
+    "before": 308,
+    "after": 315,
+    "added": 7,
+    "new_es_or_finite_difference_optimizers": 0,
+    "related_parameter_editing_and_verification": 7,
+    "arxiv_v1_dates_in_window": 6,
+    "earliest_release_unverified": 1
+  },
+  "coverage": {
+    "queries": [
+      "zeroth-order LLM after:2026-11-22 before:2026-11-30",
+      "gradient-free language model after:2026-11-22 before:2026-11-30",
+      "evolution strategies fine-tuning after:2026-11-22 before:2026-11-30",
+      "derivative-free LLM after:2026-11-22 before:2026-11-30",
+      "weight-space programming site:arxiv.org after:2026-11-22 before:2026-11-30",
+      "zero-gradient language after:2026-11-22 before:2026-11-30",
+      "forward-only fine-tuning site:arxiv.org after:2026-11-25 before:2026-11-30",
+      "evolution strategies site:openreview.net after:2026-11-25 before:2026-11-30",
+      "Exact titles: Kolpona, FWSP, Spec2Weights, Temporal Weight Surgery"
+    ],
+    "constraints": "Explicit method phrases only; no generic LM corpus or full conference lists.",
+    "limitations": "OpenReview ICLR group returned a Loading shell; exact-title queries did not verify new submissions. Major-conference and author-page coverage is partial. Zenodo DOI unavailable, but working-paper author page and PDF verified."
+  },
+  "original_worktree_sha256": {
+    "README.md": "593695c8d764ba83c3ea65d55a5a6d3d3fbbeb5a3e4c4a1906a6d6a48332bcd0",
+    "README_zh.md": "b3eac1a2f413cfa079a5aa4d74b4dfd6ecda58fd75461a2d013a0fd02a3f24b1",
+    "data/papers.json": "fa1b593478a52ee91b47aa4a61a03648af5136045136fa3af152c6d1def0e0c6",
+    "papers.bib": "c597a2d1546259baa8881fa6826d1fdee65e77080508d1e4ad526ec8f166f088",
+    "scripts/generate_catalog.py": "57aad6922c1df1606fc76a589244eec05247161401da9f3d1237eb28a62c90e7",
+    "data/literature_reviews/2026-10-18-current-status.md": "aad8be9ad2dfe0f6783bacdf98a28c4056c943afbebd9fa363c02add13966029"
+  },
+  "source_metadata": [
+    {
+      "id": "2611.33973",
+      "title": [
+        "Kolpona: An Agentic Framework with Gradient-Free Neuron Programming for RTL Generation"
+      ],
+      "authors": [
+        "Farazi, Musa Tur",
+        "Uddin, Md Nasir",
+        "Bhattacharjee, Soumik",
+        "Sabrina, Tishna",
+        "Haider, Chowdhury Mohammad Rakin"
+      ],
+      "publication": [
+        "2026/11/25"
+      ],
+      "history": "Submission history From: Musa Tur Farazi [ view email ] [v1] Wed, 25 Nov 2026 08:34:49 UTC (58 KB)"
+    },
+    {
+      "id": "2611.34612",
+      "title": [
+        "Do We Really Need an LLM for Weight-Space Programming? A Deterministic Forward-Only Paradigm and Its Capability Boundaries"
+      ],
+      "authors": [
+        "Yao, Lin"
+      ],
+      "publication": [
+        "2026/11/25"
+      ],
+      "history": "Submission history From: Lin Yao [ view email ] [v1] Wed, 25 Nov 2026 16:01:05 UTC (649 KB)"
+    },
+    {
+      "id": "2611.31715",
+      "title": [
+        "Sparks of Weight-Space Programming for Robot Foundation Models"
+      ],
+      "authors": [
+        "Coelho, Kyle",
+        "Solowjow, Eugen"
+      ],
+      "publication": [
+        "2026/11/24"
+      ],
+      "history": "Submission history From: Kyle Coelho [ view email ] [v1] Tue, 24 Nov 2026 00:11:28 UTC (543 KB)"
+    },
+    {
+      "id": "2611.33031",
+      "title": [
+        "Can a Frontier LLM Repair a Quantized Network by Tool-Free Weight-Space Programming?"
+      ],
+      "authors": [
+        "Urban, Steffen"
+      ],
+      "publication": [
+        "2026/11/24"
+      ],
+      "history": "Submission history From: Steffen Urban [ view email ] [v1] Tue, 24 Nov 2026 17:43:09 UTC (933 KB)"
+    },
+    {
+      "id": "2611.34711",
+      "title": [
+        "Spec2Weights: Certifying Networks that a Language Model Writes from a Specification"
+      ],
+      "authors": [
+        "Bhattacharjee, Soumik",
+        "Farazi, Musa Tur",
+        "Uddin, Md Nasir",
+        "Sabrina, Tishna",
+        "Haider, Chowdhury Mohammad Rakin"
+      ],
+      "publication": [
+        "2026/11/25"
+      ],
+      "history": "Submission history From: Soumik Bhattacharjee [ view email ] [v1] Wed, 25 Nov 2026 17:05:38 UTC (64 KB)"
+    },
+    {
+      "id": "2611.33339",
+      "title": [
+        "Temporal Weight Surgery: Repairing Video Grounding with LLM Editors"
+      ],
+      "authors": [
+        "Asgarov, Ali",
+        "Thomas, Chris"
+      ],
+      "publication": [
+        "2026/11/24"
+      ],
+      "history": "Submission history From: Ali Asgarov [ view email ] [v1] Tue, 24 Nov 2026 19:25:42 UTC (5,713 KB)"
+    },
+    {
+      "id": "2611.33972",
+      "title": [
+        "Fine-Tuning Without Gradients? Closed-Form, LLM-Written Classifiers on a Frozen Encoder"
+      ],
+      "authors": [
+        "Uddin, Md Nasir",
+        "Farazi, Musa Tur",
+        "Bhattacharjee, Soumik",
+        "Sabrina, Tishna",
+        "Haider, Chowdhury Mohammad Rakin"
+      ],
+      "publication": [
+        "2026/11/25"
+      ],
+      "history": "Submission history From: Md Nasir Uddin [ view email ] [v1] Wed, 25 Nov 2026 08:34:46 UTC (65 KB)"
+    }
+  ]
+}

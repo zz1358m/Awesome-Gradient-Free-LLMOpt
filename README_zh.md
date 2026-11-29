@@ -6,7 +6,7 @@
 
 主目录关注持久化模型参数，包括完整权重、适配器、低秩子空间和量化权重。提示词核心研究现已暂缓；智能体研究仅在原始来源确认持久训练或合成语言模型、策略模型、适配器或等价神经控制器参数时保留。其他非提示词、非智能体边界研究仍可进入明确标注的关联分类。
 
-**最近一次文献核查：** 2026-11-05
+**最近一次文献核查：** 2026-11-29
 
 [最新 ICLR 2027 核查（覆盖范围有限）](data/literature_reviews/2026-10-11-iclr2027.json) · [2026-10-09 核查记录](data/literature_reviews/2026-10-09.json)。
 
@@ -322,6 +322,8 @@ ES 和双点 ZO 都可以看作平滑目标函数的估计方法，但现有大�
 | 2026-11 | **FORTH: Grounding Tactile VLA Execution via Forward-Only Proxy-Control Pairing** | FORTH在冻结4比特视觉语言骨干上，用token并行激活扰动更新动作头秩8适配器，配合局部Forward-Forward触觉表征和防滑控制；语言骨干不训练，局部训练是否反传待核实。 | [论文](https://arxiv.org/abs/2611.26744) / 2026-11-19T19:42:19Z / arXiv初版；跨平台更早首发待核实 / 代码与录用待核实 |
 | 2026-11 | **Training Vision Models for LLM-Driven Weight-Space Programming** | 先训练更便于编辑的视觉网络，再让固定语言模型无梯度持久修改视觉网络权重；提出ERT并与普通及梯度可编辑训练比较。编辑阶段无梯度不等于准备训练无反传。 | [论文](https://arxiv.org/abs/2611.26408) / 2026-11-19T16:56:27Z / arXiv初版；跨平台更早首发待核实 / 代码与录用待核实 |
 | 2026-11 | **DMT-Attack: Diffusion-Prior Texture Search for Closed-Loop Vision-Language-Action Policies** | DMT-Attack冻结VLA与扩散模型，通过教师潜变量初始化及PPO训练潜变量提议网络生成纹理；梯度无关仅指不穿过被攻击模型，不是训练全流程无反传。 | [论文](https://arxiv.org/abs/2611.25695) / 2026-11-19T08:09:25Z / arXiv初版；跨平台更早首发待核实 / 代码与录用待核实 |
+| 2026-11 | **Do We Really Need an LLM for Weight-Space Programming? A Deterministic Forward-Only Paradigm and Its Capability Boundaries** | FWSP用确定性前向探测、定位、闭式算子和成对验证持久修复模型，包括语言模型读出层与时间步偏置；另有定位后LoRA训练分支，不能将全篇称为纯梯度无关。 | [论文](https://arxiv.org/abs/2611.34612) / 2026-11-25T16:01:05Z / 跨平台首发和录用待核实 |
+| 2026-11 | **Compile, Learn, or Both? When Weight-Space Programming Helps, What It Breaks, and Why Combining It with LoRA Matters** | 比较语言模型直接权重编程与LoRA，并将非破坏性权重编辑作为LoRA起点；二者均持久改变目标语言模型参数，联合分支依赖梯度。工作论文v1.1.2日期为11月25日，首次公开时间待核实。 | [论文](https://puneetbajaj.dev/papers/compile-learn-or-both/) / v1.1.2 dated 2026-11-25; earliest release unverified / 跨平台首发和录用待核实 |
 
 ### 无参数更新的推理时校准
 
@@ -445,6 +447,11 @@ ES 和双点 ZO 都可以看作平滑目标函数的估计方法，但现有大�
 | 2026-11 | **Weight-Space Programming Writes In-Context Learning and Matches Fine-Tuning in Language Models** | 固定语言模型编辑器将示例引起的激活差异写入较弱语言模型的持久权重，包含近静默MLP单元；编辑阶段禁止反传。属权重编辑而非输入提示搜索，收益对措辞与编辑器敏感。 | [论文](https://arxiv.org/abs/2611.26841) / 2026-11-19T21:50:37Z / arXiv初版；跨平台更早首发待核实 / 代码与录用待核实 |
 | 2026-11 | **Weight-space programming and mechanistic interpretability for model editing in particle physics** | 固定语言模型智能体用闭式计算与有限前向查询修复粒子物理网络的持久权重，非语言模型训练；另有依赖先训练稀疏自编码器的独立修复路线。 | [论文](https://arxiv.org/abs/2611.27079) / 2026-11-20T03:46:32Z / arXiv初版；跨平台更早首发待核实 / 代码与录用待核实 |
 | 2026-11 | **Gradient-Free Few-Shot Adaptation of Vision Models via Agentic Coding** | 固定编程智能体直接设置冻结检测器的新类分类头权重，无梯度；与微调比较显示优势受样本数和旧类保留约束限制。目标是视觉模型，按持久权重编辑关联研究补收录。 | [论文](https://arxiv.org/abs/2611.28105) / 2026-11-17T17:53:36Z / 补收录，非本周首发 / 代码与录用待核实 |
+| 2026-11 | **Kolpona: An Agentic Framework with Gradient-Free Neuron Programming for RTL Generation** | Kolpona用闭式神经元编程持久修改语言模型MLP，再结合RTL编译、仿真及推理时选择；参数编辑阶段无梯度。保留依据是权重修改，完整框架的增益不能全归因于神经元编辑。 | [论文](https://arxiv.org/abs/2611.33973) / 2026-11-25T08:34:49Z / 跨平台首发和录用待核实 |
+| 2026-11 | **Sparks of Weight-Space Programming for Robot Foundation Models** | 固定语言模型智能体直接改写pi0.5动作专家的近静默神经元，写入特定失败状态下的纠正动作；无梯度更新，视觉语言骨干保持冻结。只验证模拟环境中的针对性修复。 | [论文](https://arxiv.org/abs/2611.31715) / 2026-11-24T00:11:28Z / 跨平台首发和录用待核实 |
+| 2026-11 | **Can a Frontier LLM Repair a Quantized Network by Tool-Free Weight-Space Programming?** | 让固定语言模型直接读取小型CNN权重文本并输出4比特权重，借舍入误差抵消修复量化损失；无工具、数据或推理查询。目标为视觉CNN，非语言模型权重训练。 | [论文](https://arxiv.org/abs/2611.33031) / 2026-11-24T17:43:09Z / 跨平台首发和录用待核实 / [code](https://github.com/urbste/weight-space-programming-ptq) |
+| 2026-11 | **Spec2Weights: Certifying Networks that a Language Model Writes from a Specification** | Spec2Weights让固定语言模型按规范直接构造小型神经网络权重，再以浮点误差界、枚举、SMT和归纳证明限定域内的精确性；写权重不使用梯度，目标并非语言模型。 | [论文](https://arxiv.org/abs/2611.34711) / 2026-11-25T17:05:38Z / 跨平台首发和录用待核实 |
+| 2026-11 | **Temporal Weight Surgery: Repairing Video Grounding with LLM Editors** | TWS用固定语言模型检查视频语言模型权重与激活，定位时间戳格式错误并持久修补局部权重；无需反传。其主要贡献是故障诊断，效果需与输出格式规则和LoRA比较。 | [论文](https://arxiv.org/abs/2611.33339) / 2026-11-24T19:25:42Z / 跨平台首发和录用待核实 |
 
 ### 机制待核实的边界研究
 
