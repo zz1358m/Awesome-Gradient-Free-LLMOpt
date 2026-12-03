@@ -2833,5 +2833,95 @@
     "date": "2026-11",
     "resources_en": "[paper](https://puneetbajaj.dev/papers/compile-learn-or-both/) / v1.1.2 dated 2026-11-25; earliest release unverified / earlier release and acceptance unverified",
     "resources_zh": "[论文](https://puneetbajaj.dev/papers/compile-learn-or-both/) / v1.1.2 dated 2026-11-25; earliest release unverified / 跨平台首发和录用待核实"
+  },
+  {
+    "title": "Edits Without Abilities: Weight-Space Programming on a Small Vision-Language Model",
+    "category": "related_agent_training",
+    "date": "2026-11",
+    "description_en": "Studies no-gradient persistent edits of a small VLM, including readout corrections, rank-one updates and gated neurons. Gains often reflect output repair, without establishing acquisition of missing visual abilities.",
+    "description_zh": "在小型视觉语言模型上评测固定智能体的无梯度持久权重编辑，包括读出修正、秩一更新和门控神经元；收益常来自输出修正，未证明可补足缺失的视觉能力。",
+    "resources_en": "[paper](https://arxiv.org/abs/2611.39858) / 2026-11-29T16:47:59Z / earlier first release unverified / code and venue unverified",
+    "resources_zh": "[论文](https://arxiv.org/abs/2611.39858) / 2026-11-29T16:47:59Z / 更早首发待核实 / 代码与录用待核实"
+  },
+  {
+    "title": "How Much Weight Can Your LLM Bench? Benchmarking Weight-Space Programming on Open Language Models",
+    "category": "related_agent_training",
+    "date": "2026-11",
+    "description_en": "OpenWSP benchmarks weight reading, persistent editing and task-capability improvement in open LMs with gradients disabled. Reading tracks do not update weights. Skill refers to model capabilities, not skill libraries or retrieval.",
+    "description_zh": "OpenWSP评测开放语言模型权重的读取、直接编辑及任务能力改善；编辑轨道持久修改参数且禁止梯度，读取轨道不更新。文中skill指任务能力，不涉及技能库或技能检索机制。",
+    "resources_en": "[paper](https://arxiv.org/abs/2611.36676) / 2026-11-26T21:59:49Z / earlier first release unverified / code and venue unverified",
+    "resources_zh": "[论文](https://arxiv.org/abs/2611.36676) / 2026-11-26T21:59:49Z / 更早首发待核实 / 代码与录用待核实"
+  },
+  {
+    "title": "Generalization, Explainability and Limitation of Weight-Space Programming",
+    "category": "related_agent_training",
+    "date": "2026-11",
+    "description_en": "WEBench studies small-network construction, editing and analysis, separating weight-determined questions from unseen-real-data tasks. Construction/editing changes persistent weights; analytical tracks do not. Targets are not exclusively LMs.",
+    "description_zh": "WEBench测试小型网络权重构造、修改与分析，区分可由权重直接推出的答案和依赖未见真实数据的任务；部分任务持久改写网络，分析轨道不更新，目标不全是语言模型。",
+    "resources_en": "[paper](https://arxiv.org/abs/2611.37841) / 2026-11-27T18:03:35Z / earlier first release unverified / code and venue unverified",
+    "resources_zh": "[论文](https://arxiv.org/abs/2611.37841) / 2026-11-27T18:03:35Z / 更早首发待核实 / 代码与录用待核实"
+  },
+  {
+    "title": "Bench the Weights: Can AI Agents Debug Neural Networks?",
+    "category": "related_agent_training",
+    "date": "2026-11",
+    "description_en": "Benchmarks fixed agents repairing persistently corrupted pretrained-network weights without gradients. Recovery of planted reversible bugs does not establish general adaptation or repair of natural failures.",
+    "description_zh": "Bench the Weights以人工注入错误的预训练网络评测固定智能体无梯度修复，修改持久模型权重；恢复已知可逆错误的成功率不能外推为一般适配能力。",
+    "resources_en": "[paper](https://arxiv.org/abs/2611.37936) / 2026-11-27T18:57:10Z / earlier first release unverified / code and venue unverified",
+    "resources_zh": "[论文](https://arxiv.org/abs/2611.37936) / 2026-11-27T18:57:10Z / 更早首发待核实 / 代码与录用待核实"
+  },
+  {
+    "title": "Shared Subspace Correction for Multi-Label Classification with Vision-Language Encoders",
+    "category": "related_prompt_agent",
+    "date": "2026-11",
+    "description_en": "Uses evolution-style perturbations to calibrate text prototypes and discrimination axes in a shared subspace. Stores calibration directions and coefficients while freezing encoder neural weights; does not optimize input prompts. Related prototype calibration, historical backfill.",
+    "description_zh": "SSC用进化式扰动在共享子空间中校准视觉语言编码器的文本原型和判别轴；保存方向与系数但冻结编码器神经权重，不优化输入提示词。属原型校准关联研究，历史补收录。",
+    "resources_en": "[paper](https://arxiv.org/abs/2611.35132) / 2026-11-25T19:20:21Z / historical backfill / code and venue unverified",
+    "resources_zh": "[论文](https://arxiv.org/abs/2611.35132) / 2026-11-25T19:20:21Z / 历史补收录 / 代码与录用待核实"
+  },
+  {
+    "title": "A Primer on Matrix Subspace Optimization",
+    "category": "related_hybrid",
+    "date": "2026-11",
+    "description_en": "A matrix-subspace optimization primer covering first-, zeroth- and second-order settings and LM training. Random-subspace ZO avoids backpropagation; gradient-informed oracle subspaces and other branches do not. Related theory, not a new empirical ZO LM-training result.",
+    "description_zh": "矩阵子空间优化综述统一讨论一阶、零阶、二阶及语言模型训练；随机子空间零阶分支无需反传，梯度引导的子空间诊断和其他分支仍依赖一阶信息。列为关联理论，不计新LLM零阶优化实证。",
+    "resources_en": "[paper](https://arxiv.org/abs/2611.39535) / 2026-11-29T10:44:48Z / earlier first release unverified / code and venue unverified",
+    "resources_zh": "[论文](https://arxiv.org/abs/2611.39535) / 2026-11-29T10:44:48Z / 更早首发待核实 / 代码与录用待核实"
+  },
+  {
+    "title": "PACZero: PAC-Private Fine-Tuning of Language Models via Sign Quantization",
+    "category": "zo_systems",
+    "date": "2026-05",
+    "description_en": "Sign-quantizes subset-aggregated ZO updates and calibrates release channels under PAC Privacy for persistent LM or LoRA fine-tuning. Guarantees depend on secret-subset and prior assumptions and are not interchangeable with general DP. Historical backfill.",
+    "description_zh": "PACZero将子集聚合的零阶更新量化为符号，以输出稳定性及互信息预算校准发布机制，持久微调LM权重或LoRA。PAC Privacy保证取决于秘密子集及先验假设，不能等同一般差分隐私。历史补收录。",
+    "resources_en": "[paper](https://arxiv.org/abs/2605.06505) / 2026-05-07T16:20:20Z / historical backfill / code unverified; NeurIPS 2026 official listing verified",
+    "resources_zh": "[论文](https://arxiv.org/abs/2605.06505) / 2026-05-07T16:20:20Z / 历史补收录 / 代码待核实；已核实NeurIPS 2026官方列表"
+  },
+  {
+    "title": "POME: Post Optimization Model Edit via Muon-style Projection",
+    "category": "related_closed_form",
+    "date": "2025-10",
+    "description_en": "Applies truncated SVD and spectral equalization to pretrained-to-fine-tuned weight differences, producing a persistent post-hoc edit without new backpropagation. Input checkpoints may require first-order training. Historical backfill.",
+    "description_zh": "POME对预训练与微调检查点的权重差做截断SVD及谱均衡，形成持久后处理权重，无需额外反传；输入微调检查点通常由一阶训练得到。历史补收录。",
+    "resources_en": "[paper](https://arxiv.org/abs/2510.06627) / 2025-10-08T04:20:11Z / historical backfill / code unverified; NeurIPS 2026 official listing verified",
+    "resources_zh": "[论文](https://arxiv.org/abs/2510.06627) / 2025-10-08T04:20:11Z / 历史补收录 / 代码待核实；已核实NeurIPS 2026官方列表"
+  },
+  {
+    "title": "Adaptive and Neutral Theory of Evolution Strategies for Large Language Models",
+    "category": "es_understanding",
+    "date": "unknown",
+    "description_en": "Models normalized ES with stochastic differential equations and local low-rank geometry to explain small-population efficiency, reward rise-and-decay and forgetting, with full-parameter LM drift experiments. ES mechanism research; NeurIPS listing verified, earliest paper release unverified.",
+    "description_zh": "以Z-score归一化ES的随机微分方程及局部低秩几何解释小种群效率、奖励先升后降和遗忘，并报告语言模型全参数漂移实验；属ES机理研究。NeurIPS官方条目已核实，论文首次公开日期待核实。",
+    "resources_en": "[paper](https://neurips.cc/virtual/2026/poster/151417) / first release unverified / earlier first release unverified / NeurIPS 2026 official poster verified",
+    "resources_zh": "[论文](https://neurips.cc/virtual/2026/poster/151417) / 首次公开待核实 / 更早首发待核实 / NeurIPS 2026 official poster verified"
+  },
+  {
+    "title": "ZO-F2: Low-Variance Fisher Preconditioner via Bilinear Estimation for Zeroth-Order Optimization",
+    "category": "related_unverified",
+    "date": "unknown",
+    "description_en": "Estimates Fisher preconditioners through bilinear perturbation combinations and uses whitening for stable ZO updates. Official abstract verifies generic black-box model training; LM experiments and modules remain unverified. Related boundary work; the December 3 institutional report is not the paper's first release.",
+    "description_zh": "用扰动的双线性组合低方差估计Fisher预条件器，并以白化形成稳定零阶更新。官方摘要确认通用模型黑箱训练，LM实验及模块尚未核实，按机制边界关联研究收录；12月3日机构报道不算论文首发。",
+    "resources_en": "[paper](https://neurips.cc/virtual/2026/poster/153380) / first release unverified / earlier first release unverified / NeurIPS 2026 official poster verified",
+    "resources_zh": "[论文](https://neurips.cc/virtual/2026/poster/153380) / 首次公开待核实 / 更早首发待核实 / NeurIPS 2026 official poster verified"
   }
 ]

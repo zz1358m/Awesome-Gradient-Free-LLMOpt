@@ -6,7 +6,7 @@
 
 主目录关注持久化模型参数，包括完整权重、适配器、低秩子空间和量化权重。提示词核心研究现已暂缓；智能体研究仅在原始来源确认持久训练或合成语言模型、策略模型、适配器或等价神经控制器参数时保留。其他非提示词、非智能体边界研究仍可进入明确标注的关联分类。
 
-**最近一次文献核查：** 2026-11-29
+**最近一次文献核查：** 2026-12-03
 
 [最新 ICLR 2027 核查（覆盖范围有限）](data/literature_reviews/2026-10-11-iclr2027.json) · [2026-10-09 核查记录](data/literature_reviews/2026-10-09.json)。
 
@@ -98,6 +98,7 @@ ES 和双点 ZO 都可以看作平滑目标函数的估计方法，但现有大�
 | 2026 | **The Evolution Strategies Paradox: Better Models from Worse Perturbations** | 解释即使所有采样扰动均弱于当前模型，ES 仍能持续改进大语言模型的现象。 | [论文](https://openreview.net/forum?id=whvp3RjkiO) · 未找到代码 · ![ICLR 2027 投稿](https://img.shields.io/badge/ICLR_2027-Submission-lightgrey) · OpenReview 于 2026-10-03 公开；跨平台首次公开日期待核实；属 2026-10-04–2026-10-11 窗口外的周期补收录 / [arXiv 2026-11-03T00:39:49Z](https://arxiv.org/abs/2611.04113) |
 | 2026 | **EGGROLL, Unrolled: Understanding and Improving Low-Rank Evolution Strategies at Scale** | 分析并改进 EGGROLL 在大语言模型规模采用的低秩进化策略机制。 | [论文](https://openreview.net/forum?id=kbNjFLXanS) · 未找到代码 · ![ICLR 2027 投稿](https://img.shields.io/badge/ICLR_2027-Submission-lightgrey) · OpenReview 于 2026-10-03 公开；跨平台首次公开日期待核实；属 2026-10-04–2026-10-11 窗口外的周期补收录 |
 | 2026 | **Dimension Is Free, Horizon Is Not: When Evolution Strategies Rival Policy Gradients for LLM Fine-Tuning** | 以有效参数维数和有效信用分配时域统一比较 ES 与策略梯度，并在语言及智能体任务上验证。 | [论文](https://openreview.net/forum?id=59ufz75SkM) · 未找到代码 · ![ICLR 2027 投稿](https://img.shields.io/badge/ICLR_2027-Submission-lightgrey) · OpenReview 于 2026-10-03 公开；跨平台首次公开日期待核实；属 2026-10-04–2026-10-11 窗口外的周期补收录 / [arXiv版](https://arxiv.org/abs/2611.29795) / arXiv v1 2026-11-22T21:54:42Z / 已有十月投稿的新公开版本，非本周新论文 |
+| 待核实 | **Adaptive and Neutral Theory of Evolution Strategies for Large Language Models** | 以Z-score归一化ES的随机微分方程及局部低秩几何解释小种群效率、奖励先升后降和遗忘，并报告语言模型全参数漂移实验；属ES机理研究。NeurIPS官方条目已核实，论文首次公开日期待核实。 | [论文](https://neurips.cc/virtual/2026/poster/151417) / 首次公开待核实 / 更早首发待核实 / NeurIPS 2026 official poster verified |
 
 ## 零阶优化
 
@@ -212,6 +213,7 @@ ES 和双点 ZO 都可以看作平滑目标函数的估计方法，但现有大�
 | 2026-11 | **Dune: A Zeroth-Order Optimizer with Time-Conditioned Historical Error Regression for VLA Test-Time Adaptation** | Dune融合Dust激活扰动观测与按时间条件化的在线岭回归误差预测，无需全局反传，持久适配SmolVLA动作专家及投影层；SmolVLM2视觉语言骨干冻结。属VLA动作侧零阶适配，不计语言骨干训练；结果未证明优于一阶AdamW。 | [论文](https://arxiv.org/abs/2611.25400) / arXiv初版 2026-11-19T02:40:38Z / 录用待核实 |
 | 2026-11 | **AutoClip-DPZO: Practical Private Clipping Selection for Differentially Private Zeroth-Order LLM Fine-Tuning** | 将差分隐私零阶微调的裁剪阈值选择转为私有分位数估计，避免反复微调搜索；DPZO持久更新语言模型参数，阈值选择和训练的隐私开销均需计入。 | [论文](https://arxiv.org/abs/2611.30352) / 2026-11-23T09:23:42Z / arXiv初版；跨平台更早首发待核实 / 代码与录用待核实 |
 | 2026-11 | **LIELLA: Private Edge Adaptation with Photonic Weight Streams** | LIELLA以冻结的TinyLlama光子权重流支持客户端私有适配器，零阶分支用P-RGE或SubZero+持久更新适配器；反传分支单独评测。属于硬件与系统研究，能耗主要为模型估计和噪声仿真。 | [论文](https://arxiv.org/abs/2611.29343) / 2026-11-22T09:27:02Z / arXiv初版；跨平台更早首发待核实 / 代码与录用待核实 |
+| 2026-05 | **PACZero: PAC-Private Fine-Tuning of Language Models via Sign Quantization** | PACZero将子集聚合的零阶更新量化为符号，以输出稳定性及互信息预算校准发布机制，持久微调LM权重或LoRA。PAC Privacy保证取决于秘密子集及先验假设，不能等同一般差分隐私。历史补收录。 | [论文](https://arxiv.org/abs/2605.06505) / 2026-05-07T16:20:20Z / 历史补收录 / 代码待核实；已核实NeurIPS 2026官方列表 |
 
 ### 偏好对齐
 
@@ -324,6 +326,7 @@ ES 和双点 ZO 都可以看作平滑目标函数的估计方法，但现有大�
 | 2026-11 | **DMT-Attack: Diffusion-Prior Texture Search for Closed-Loop Vision-Language-Action Policies** | DMT-Attack冻结VLA与扩散模型，通过教师潜变量初始化及PPO训练潜变量提议网络生成纹理；梯度无关仅指不穿过被攻击模型，不是训练全流程无反传。 | [论文](https://arxiv.org/abs/2611.25695) / 2026-11-19T08:09:25Z / arXiv初版；跨平台更早首发待核实 / 代码与录用待核实 |
 | 2026-11 | **Do We Really Need an LLM for Weight-Space Programming? A Deterministic Forward-Only Paradigm and Its Capability Boundaries** | FWSP用确定性前向探测、定位、闭式算子和成对验证持久修复模型，包括语言模型读出层与时间步偏置；另有定位后LoRA训练分支，不能将全篇称为纯梯度无关。 | [论文](https://arxiv.org/abs/2611.34612) / 2026-11-25T16:01:05Z / 跨平台首发和录用待核实 |
 | 2026-11 | **Compile, Learn, or Both? When Weight-Space Programming Helps, What It Breaks, and Why Combining It with LoRA Matters** | 比较语言模型直接权重编程与LoRA，并将非破坏性权重编辑作为LoRA起点；二者均持久改变目标语言模型参数，联合分支依赖梯度。工作论文v1.1.2日期为11月25日，首次公开时间待核实。 | [论文](https://puneetbajaj.dev/papers/compile-learn-or-both/) / v1.1.2 dated 2026-11-25; earliest release unverified / 跨平台首发和录用待核实 |
+| 2026-11 | **A Primer on Matrix Subspace Optimization** | 矩阵子空间优化综述统一讨论一阶、零阶、二阶及语言模型训练；随机子空间零阶分支无需反传，梯度引导的子空间诊断和其他分支仍依赖一阶信息。列为关联理论，不计新LLM零阶优化实证。 | [论文](https://arxiv.org/abs/2611.39535) / 2026-11-29T10:44:48Z / 更早首发待核实 / 代码与录用待核实 |
 
 ### 无参数更新的推理时校准
 
@@ -379,6 +382,7 @@ ES 和双点 ZO 都可以看作平滑目标函数的估计方法，但现有大�
 | 2026-05 | **FAAST: Forward-Only Associative Learning via Closed-Form Fast Weights for Test-Time Supervised Adaptation** | 在冻结语言模型表征上，将监督样本编译为闭式快权重矩阵；适配阶段无需反传，改变辅助快权重而非骨干。语言模型实验先以AdamW预训练词元评分与读出组件，全流程并非梯度无关。历史补收录；录用待核实。 | [论文](https://arxiv.org/abs/2605.04651) / [方法原文](https://arxiv.org/html/2605.04651) / [代码，未审查](https://github.com/baoguangsheng/faast) / 补收录 / 2026-05-06T08:58:11Z |
 | 2026-10 | **Towards Green Text Generation: Memory-Based Speculative Decoding** | Olifant离线训练基于记忆的IGTree下一词元分类器，作为固定神经校验模型的CPU草稿模型；所提草稿训练无需反传，不更新神经权重，持久保存统计树状态。列为统计语言模型与解码关联研究。作者注明INLG 2026年10月，最早日期待核实。 | [原文](https://arxiv.org/abs/2611.16714) / [作者代码或产物](https://github.com/antalvdb/olifant-speculative) / 补收录 / 最早公开：待核实；作者记录为2026年10月 |
 | 2026-11 | **A CPU Inside an LLM: Zero-Gradient Compilation of Exact Circuits into Pretrained Weights** | 用解析电路嫁接把确定性算术与逻辑计算写入语言模型权重，并扩展隐藏宽度；没有梯度训练，属于闭式构造。其架构扩展和限定输入格式应与一般微调区分。 | [论文](https://arxiv.org/abs/2611.26450) / 2026-11-19T17:18:38Z / arXiv初版；跨平台更早首发待核实 / 代码与录用待核实 |
+| 2025-10 | **POME: Post Optimization Model Edit via Muon-style Projection** | POME对预训练与微调检查点的权重差做截断SVD及谱均衡，形成持久后处理权重，无需额外反传；输入微调检查点通常由一阶训练得到。历史补收录。 | [论文](https://arxiv.org/abs/2510.06627) / 2025-10-08T04:20:11Z / 历史补收录 / 代码待核实；已核实NeurIPS 2026官方列表 |
 
 ### 其他黑箱方法与分析
 
@@ -414,6 +418,7 @@ ES 和双点 ZO 都可以看作平滑目标函数的估计方法，但现有大�
 | 2025-08 | **For-Value: Efficient Forward-Only Data Valuation for finetuning LLMs and VLMs** | 以末层表征与预测误差的闭式关系，通过一次前向计算样本价值；估值阶段不更新模型持久参数且无需反传，属于数据分析关联研究。补收录：2025-08-13（UTC）；已核实ACL 2026论文集，旧题名不重复收录。 | [论文](https://arxiv.org/abs/2508.10180) / 补收录 / 2025-08-13T20:33:06Z / 代码待核实 |
 | 2025-06 | **Memory Savings at What Cost? A Study of Alternatives to Backpropagation** | 比较语言及视觉语言模型训练中反传、检查点反传、前向自动微分和零阶方法的内存与计算代价。各方法是比较分支，非同一混合算法；前向自动微分仍计算导数。补收录：首发2025-06-27；ICML 2026出版已核实。 | [论文](https://arxiv.org/abs/2506.21833) / [原始来源1](https://proceedings.mlr.press/v306/panchal26a.html) / 代码待核实 / 补收录 / 2025-06-27T00:47:03Z |
 | 2026-11 | **When Fog Becomes a Weapon: Atmospheric Attacks on Visible-Infrared Vision-Language Models** | FMA用CMA-ES搜索共享7维三维雾状态，评测冻结可见光/红外模型及语言输出的鲁棒性；不更新任何目标模型参数。属于非智能体的黑箱攻击关联研究。 | [论文](https://arxiv.org/abs/2611.28592) / 2026-11-21T05:50:16Z / arXiv初版；跨平台更早首发待核实 / 代码与录用待核实 |
+| 2026-11 | **Shared Subspace Correction for Multi-Label Classification with Vision-Language Encoders** | SSC用进化式扰动在共享子空间中校准视觉语言编码器的文本原型和判别轴；保存方向与系数但冻结编码器神经权重，不优化输入提示词。属原型校准关联研究，历史补收录。 | [论文](https://arxiv.org/abs/2611.35132) / 2026-11-25T19:20:21Z / 历史补收录 / 代码与录用待核实 |
 
 ### 关联智能体模型与控制器训练
 
@@ -452,11 +457,16 @@ ES 和双点 ZO 都可以看作平滑目标函数的估计方法，但现有大�
 | 2026-11 | **Can a Frontier LLM Repair a Quantized Network by Tool-Free Weight-Space Programming?** | 让固定语言模型直接读取小型CNN权重文本并输出4比特权重，借舍入误差抵消修复量化损失；无工具、数据或推理查询。目标为视觉CNN，非语言模型权重训练。 | [论文](https://arxiv.org/abs/2611.33031) / 2026-11-24T17:43:09Z / 跨平台首发和录用待核实 / [code](https://github.com/urbste/weight-space-programming-ptq) |
 | 2026-11 | **Spec2Weights: Certifying Networks that a Language Model Writes from a Specification** | Spec2Weights让固定语言模型按规范直接构造小型神经网络权重，再以浮点误差界、枚举、SMT和归纳证明限定域内的精确性；写权重不使用梯度，目标并非语言模型。 | [论文](https://arxiv.org/abs/2611.34711) / 2026-11-25T17:05:38Z / 跨平台首发和录用待核实 |
 | 2026-11 | **Temporal Weight Surgery: Repairing Video Grounding with LLM Editors** | TWS用固定语言模型检查视频语言模型权重与激活，定位时间戳格式错误并持久修补局部权重；无需反传。其主要贡献是故障诊断，效果需与输出格式规则和LoRA比较。 | [论文](https://arxiv.org/abs/2611.33339) / 2026-11-24T19:25:42Z / 跨平台首发和录用待核实 |
+| 2026-11 | **Edits Without Abilities: Weight-Space Programming on a Small Vision-Language Model** | 在小型视觉语言模型上评测固定智能体的无梯度持久权重编辑，包括读出修正、秩一更新和门控神经元；收益常来自输出修正，未证明可补足缺失的视觉能力。 | [论文](https://arxiv.org/abs/2611.39858) / 2026-11-29T16:47:59Z / 更早首发待核实 / 代码与录用待核实 |
+| 2026-11 | **How Much Weight Can Your LLM Bench? Benchmarking Weight-Space Programming on Open Language Models** | OpenWSP评测开放语言模型权重的读取、直接编辑及任务能力改善；编辑轨道持久修改参数且禁止梯度，读取轨道不更新。文中skill指任务能力，不涉及技能库或技能检索机制。 | [论文](https://arxiv.org/abs/2611.36676) / 2026-11-26T21:59:49Z / 更早首发待核实 / 代码与录用待核实 |
+| 2026-11 | **Generalization, Explainability and Limitation of Weight-Space Programming** | WEBench测试小型网络权重构造、修改与分析，区分可由权重直接推出的答案和依赖未见真实数据的任务；部分任务持久改写网络，分析轨道不更新，目标不全是语言模型。 | [论文](https://arxiv.org/abs/2611.37841) / 2026-11-27T18:03:35Z / 更早首发待核实 / 代码与录用待核实 |
+| 2026-11 | **Bench the Weights: Can AI Agents Debug Neural Networks?** | Bench the Weights以人工注入错误的预训练网络评测固定智能体无梯度修复，修改持久模型权重；恢复已知可逆错误的成功率不能外推为一般适配能力。 | [论文](https://arxiv.org/abs/2611.37936) / 2026-11-27T18:57:10Z / 更早首发待核实 / 代码与录用待核实 |
 
 ### 机制待核实的边界研究
 
 | 日期 | 论文 | 核心贡献 | 资源 |
 |---|---|---|---|
+| 待核实 | **ZO-F2: Low-Variance Fisher Preconditioner via Bilinear Estimation for Zeroth-Order Optimization** | 用扰动的双线性组合低方差估计Fisher预条件器，并以白化形成稳定零阶更新。官方摘要确认通用模型黑箱训练，LM实验及模块尚未核实，按机制边界关联研究收录；12月3日机构报道不算论文首发。 | [论文](https://neurips.cc/virtual/2026/poster/153380) / 首次公开待核实 / 更早首发待核实 / NeurIPS 2026 official poster verified |
 
 ### 前向梯度与无反向传播适配
 

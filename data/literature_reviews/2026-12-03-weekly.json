@@ -1,0 +1,579 @@
+{
+  "automation_id": "9-00-asia-shanghai-arxiv-openreview-ai-ml-n-2",
+  "checked_at": "2026-12-03T14:11:25Z",
+  "window": {
+    "start": "2026-11-26T14:11:25Z",
+    "end": "2026-12-03T14:11:25Z"
+  },
+  "base_commit": "44813d599293ddfc496d73fbe859c5934c6128c3",
+  "rows": [
+    {
+      "id": "2611.39858",
+      "category": "related_agent_training",
+      "description_zh": "在小型视觉语言模型上评测固定智能体的无梯度持久权重编辑，包括读出修正、秩一更新和门控神经元；收益常来自输出修正，未证明可补足缺失的视觉能力。",
+      "description_en": "Studies no-gradient persistent edits of a small VLM, including readout corrections, rank-one updates and gated neurons. Gains often reflect output repair, without establishing acquisition of missing visual abilities.",
+      "method": "闭式读出修正、位置条件秩一更新、门控神经元。",
+      "backpropagation": "编辑阶段无反传；已有模型预训练不属于该协议。",
+      "persistent_parameters": "是，目标VLM读出层及局部权重；编辑器固定。",
+      "relevance": "中高：VLM参数编辑的效果和局限。",
+      "uncertainties": "代理指标、teacher-forcing评测与真实生成的差异，开发集选择及私有测试可复核性。跨平台更早首发与代码实现待核实，作者结果未独立复现。",
+      "title": "Edits Without Abilities: Weight-Space Programming on a Small Vision-Language Model",
+      "authors": [
+        "Khalil Hennara",
+        "Muhammad Hreden",
+        "Sara Chrouf",
+        "Safwan AlModhayan"
+      ],
+      "url": "https://arxiv.org/abs/2611.39858",
+      "arxiv_v1": "2026-11-29T16:47:59Z",
+      "date": "2026-11",
+      "sources": [
+        "https://arxiv.org/abs/2611.39858",
+        "https://arxiv.org/html/2611.39858v1"
+      ],
+      "date_status": "arxiv_v1_in_window",
+      "first_public": null,
+      "decision": "included",
+      "key": "review202612031"
+    },
+    {
+      "id": "2611.36676",
+      "category": "related_agent_training",
+      "description_zh": "OpenWSP评测开放语言模型权重的读取、直接编辑及任务能力改善；编辑轨道持久修改参数且禁止梯度，读取轨道不更新。文中skill指任务能力，不涉及技能库或技能检索机制。",
+      "description_en": "OpenWSP benchmarks weight reading, persistent editing and task-capability improvement in open LMs with gradients disabled. Reading tracks do not update weights. Skill refers to model capabilities, not skill libraries or retrieval.",
+      "method": "固定编辑器在有限前向预算下直接修改权重，含闭式及候选编辑搜索。",
+      "backpropagation": "协议禁用梯度；各编辑方法可不同。",
+      "persistent_parameters": "编辑轨道更新360M至1.7B目标LM的许可张量；读取轨道无修改。",
+      "relevance": "中高：直接语言模型参数编辑基准。",
+      "uncertainties": "任务分数与真实泛化的对应、基准开发中的筛选、每格单次运行及500任务版本是否发布。跨平台更早首发与代码实现待核实，作者结果未独立复现。",
+      "title": "How Much Weight Can Your LLM Bench? Benchmarking Weight-Space Programming on Open Language Models",
+      "authors": [
+        "Pedro Moreira",
+        "Leonida Lumburovska"
+      ],
+      "url": "https://arxiv.org/abs/2611.36676",
+      "arxiv_v1": "2026-11-26T21:59:49Z",
+      "date": "2026-11",
+      "sources": [
+        "https://arxiv.org/abs/2611.36676",
+        "https://arxiv.org/html/2611.36676v1"
+      ],
+      "date_status": "arxiv_v1_in_window",
+      "first_public": null,
+      "decision": "included",
+      "key": "review202612032"
+    },
+    {
+      "id": "2611.37841",
+      "category": "related_agent_training",
+      "description_zh": "WEBench测试小型网络权重构造、修改与分析，区分可由权重直接推出的答案和依赖未见真实数据的任务；部分任务持久改写网络，分析轨道不更新，目标不全是语言模型。",
+      "description_en": "WEBench studies small-network construction, editing and analysis, separating weight-determined questions from unseen-real-data tasks. Construction/editing changes persistent weights; analytical tracks do not. Targets are not exclusively LMs.",
+      "method": "直接权重构造、闭式代数修复、形式推理和有预算的前向验证。",
+      "backpropagation": "基准禁止训练或拟合；按原协议无梯度编辑，已有权重可能由训练得到。",
+      "persistent_parameters": "创建或修改轨道持久更新MLP等目标网络参数；分析轨道无更新。",
+      "relevance": "中：语言模型作为权重工程器的泛化边界。",
+      "uncertainties": "v2与v1的评测模型和实例口径、规则漏洞与修复、构造权重及学习权重任务的区分。跨平台更早首发与代码实现待核实，作者结果未独立复现。",
+      "title": "Generalization, Explainability and Limitation of Weight-Space Programming",
+      "authors": [
+        "Ali Sharifi-Zarchi",
+        "Amir Bahmani"
+      ],
+      "url": "https://arxiv.org/abs/2611.37841",
+      "arxiv_v1": "2026-11-27T18:03:35Z",
+      "date": "2026-11",
+      "sources": [
+        "https://arxiv.org/abs/2611.37841",
+        "https://arxiv.org/html/2611.37841v2"
+      ],
+      "date_status": "arxiv_v1_in_window",
+      "first_public": null,
+      "decision": "included",
+      "key": "review202612033"
+    },
+    {
+      "id": "2611.37936",
+      "category": "related_agent_training",
+      "description_zh": "Bench the Weights以人工注入错误的预训练网络评测固定智能体无梯度修复，修改持久模型权重；恢复已知可逆错误的成功率不能外推为一般适配能力。",
+      "description_en": "Benchmarks fixed agents repairing persistently corrupted pretrained-network weights without gradients. Recovery of planted reversible bugs does not establish general adaptation or repair of natural failures.",
+      "method": "前向查询辅助的权重诊断与直接修补。",
+      "backpropagation": "求解阶段禁止梯度；错误注入与求解须分开解释。",
+      "persistent_parameters": "是，七类领域目标网络的错误权重；语言模型编辑器固定。",
+      "relevance": "中：关联模型参数调试基准，非新的零阶优化器。",
+      "uncertainties": "人工错误分布、不同模型工具环境与时限公平性、训练数据污染和自然故障迁移。跨平台更早首发与代码实现待核实，作者结果未独立复现。",
+      "title": "Bench the Weights: Can AI Agents Debug Neural Networks?",
+      "authors": [
+        "Robin Faro",
+        "Antonio Lopardo",
+        "Andrea Miele",
+        "Aurelien Lucchi",
+        "Ilija Bogunovic"
+      ],
+      "url": "https://arxiv.org/abs/2611.37936",
+      "arxiv_v1": "2026-11-27T18:57:10Z",
+      "date": "2026-11",
+      "sources": [
+        "https://arxiv.org/abs/2611.37936",
+        "https://arxiv.org/html/2611.37936v1"
+      ],
+      "date_status": "arxiv_v1_in_window",
+      "first_public": null,
+      "decision": "included",
+      "key": "review202612034"
+    },
+    {
+      "id": "2611.35132",
+      "category": "related_prompt_agent",
+      "description_zh": "SSC用进化式扰动在共享子空间中校准视觉语言编码器的文本原型和判别轴；保存方向与系数但冻结编码器神经权重，不优化输入提示词。属原型校准关联研究，历史补收录。",
+      "description_en": "Uses evolution-style perturbations to calibrate text prototypes and discrimination axes in a shared subspace. Stores calibration directions and coefficients while freezing encoder neural weights; does not optimize input prompts. Related prototype calibration, historical backfill.",
+      "method": "共享方向采样、种群mAP评分、秩归一化适应度和逐概念系数更新。",
+      "backpropagation": "SSC更新不反传；临床任务构造另含监督筛选，不称全研究无监督。",
+      "persistent_parameters": "不更新编码器神经参数；持久保存原型校准方向和系数，属于预测状态。",
+      "relevance": "中：VLM的梯度无关原型校准，非语言模型权重优化。",
+      "uncertainties": "是否构成部署适配参数的边界、共享子空间秩增长、临床概念筛选及迁移评测。跨平台更早首发与代码实现待核实，作者结果未独立复现。",
+      "title": "Shared Subspace Correction for Multi-Label Classification with Vision-Language Encoders",
+      "authors": [
+        "Jayaraman J. Thiagarajan"
+      ],
+      "url": "https://arxiv.org/abs/2611.35132",
+      "arxiv_v1": "2026-11-25T19:20:21Z",
+      "date": "2026-11",
+      "sources": [
+        "https://arxiv.org/abs/2611.35132",
+        "https://arxiv.org/html/2611.35132v1"
+      ],
+      "date_status": "historical_backfill",
+      "first_public": null,
+      "decision": "included",
+      "key": "review202612035"
+    },
+    {
+      "id": "2611.39535",
+      "category": "related_hybrid",
+      "description_zh": "矩阵子空间优化综述统一讨论一阶、零阶、二阶及语言模型训练；随机子空间零阶分支无需反传，梯度引导的子空间诊断和其他分支仍依赖一阶信息。列为关联理论，不计新LLM零阶优化实证。",
+      "description_en": "A matrix-subspace optimization primer covering first-, zeroth- and second-order settings and LM training. Random-subspace ZO avoids backpropagation; gradient-informed oracle subspaces and other branches do not. Related theory, not a new empirical ZO LM-training result.",
+      "method": "矩阵低维更新、双点有限差分与子空间求解。",
+      "backpropagation": "随机子空间零阶分支无反传；梯度引导诊断明确使用全梯度。",
+      "persistent_parameters": "框架更新矩阵权重；零阶数值示例主要为MNIST，未据此声称直接LLM实验。",
+      "relevance": "中低：与LOZO、SubZero等语言模型子空间方法有明确理论关联。",
+      "uncertainties": "局部收敛假设、梯度oracle比较及将非LM实验迁移到LM的证据边界。跨平台更早首发与代码实现待核实，作者结果未独立复现。",
+      "title": "A Primer on Matrix Subspace Optimization",
+      "authors": [
+        "Yihan Jin",
+        "Hengrui Zhang",
+        "Wenxuan Wu",
+        "Jiaqi Zeng",
+        "Zixin Zhang",
+        "Kun Yuan"
+      ],
+      "url": "https://arxiv.org/abs/2611.39535",
+      "arxiv_v1": "2026-11-29T10:44:48Z",
+      "date": "2026-11",
+      "sources": [
+        "https://arxiv.org/abs/2611.39535",
+        "https://arxiv.org/html/2611.39535v1"
+      ],
+      "date_status": "arxiv_v1_in_window",
+      "first_public": null,
+      "decision": "included",
+      "key": "review202612036"
+    },
+    {
+      "id": "2605.06505",
+      "category": "zo_systems",
+      "description_zh": "PACZero将子集聚合的零阶更新量化为符号，以输出稳定性及互信息预算校准发布机制，持久微调LM权重或LoRA。PAC Privacy保证取决于秘密子集及先验假设，不能等同一般差分隐私。历史补收录。",
+      "description_en": "Sign-quantizes subset-aggregated ZO updates and calibrates release channels under PAC Privacy for persistent LM or LoRA fine-tuning. Guarantees depend on secret-subset and prior assumptions and are not interchangeable with general DP. Historical backfill.",
+      "method": "双点零阶估计、符号量化、稳定性检查及互信息校准的发布信道。",
+      "backpropagation": "所提权重更新无需任务反传；不以信道名称推断当前版本外的方法细节。",
+      "persistent_parameters": "是，全参数或LoRA轨道；具体轨道模块覆盖待实现复核。",
+      "relevance": "高：隐私保护下直接梯度无关LM参数微调。",
+      "uncertainties": "v3机制与早期摘要命名有变化；互信息零预算、成员推断先验和DP比较须按当前原文复核。跨平台更早首发与代码实现待核实，作者结果未独立复现。",
+      "title": "PACZero: PAC-Private Fine-Tuning of Language Models via Sign Quantization",
+      "authors": [
+        "Murat Bilgehan Ertan",
+        "Xiaochen Zhu",
+        "Phuong Ha Nguyen",
+        "Marten van Dijk",
+        "Srinivas Devadas"
+      ],
+      "url": "https://arxiv.org/abs/2605.06505",
+      "arxiv_v1": "2026-05-07T16:20:20Z",
+      "date": "2026-05",
+      "sources": [
+        "https://arxiv.org/abs/2605.06505",
+        "https://arxiv.org/html/2605.06505v3",
+        "https://neurips.cc/Downloads/2026"
+      ],
+      "date_status": "historical_backfill",
+      "first_public": null,
+      "decision": "included",
+      "key": "review202612037",
+      "venue": "NeurIPS 2026 official listing verified"
+    },
+    {
+      "id": "2510.06627",
+      "category": "related_closed_form",
+      "description_zh": "POME对预训练与微调检查点的权重差做截断SVD及谱均衡，形成持久后处理权重，无需额外反传；输入微调检查点通常由一阶训练得到。历史补收录。",
+      "description_en": "Applies truncated SVD and spectral equalization to pretrained-to-fine-tuned weight differences, producing a persistent post-hoc edit without new backpropagation. Input checkpoints may require first-order training. Historical backfill.",
+      "method": "权重差的截断奇异值分解、保留方向谱均衡与模型重构。",
+      "backpropagation": "后处理无需反传；此前SFT/RL训练可能使用反传，不能称整个训练流程无梯度。",
+      "persistent_parameters": "是，选定矩阵权重的微调增量；需保留基础与微调检查点。",
+      "relevance": "中高：无需梯度的LM参数后处理。",
+      "uncertainties": "原文称data-free但超参数说明涉及验证集，需核实调参数据和计算/内存成本；不照抄零成本声明。跨平台更早首发与代码实现待核实，作者结果未独立复现。",
+      "title": "POME: Post Optimization Model Edit via Muon-style Projection",
+      "authors": [
+        "Yong Liu",
+        "Di Fu",
+        "Yang Luo",
+        "Zirui Zhu",
+        "Minhao Cheng",
+        "Cho-Jui Hsieh",
+        "Yang You"
+      ],
+      "url": "https://arxiv.org/abs/2510.06627",
+      "arxiv_v1": "2025-10-08T04:20:11Z",
+      "date": "2025-10",
+      "sources": [
+        "https://arxiv.org/abs/2510.06627",
+        "https://arxiv.org/html/2510.06627v1",
+        "https://neurips.cc/Downloads/2026"
+      ],
+      "date_status": "historical_backfill",
+      "first_public": null,
+      "decision": "included",
+      "key": "review202612038",
+      "venue": "NeurIPS 2026 official listing verified"
+    },
+    {
+      "id": "adaptive",
+      "title": "Adaptive and Neutral Theory of Evolution Strategies for Large Language Models",
+      "authors": [
+        "Soma Yokoi",
+        "Issei Sato"
+      ],
+      "date": "unknown",
+      "url": "https://neurips.cc/virtual/2026/poster/151417",
+      "sources": [
+        "https://neurips.cc/virtual/2026/poster/151417",
+        "https://openreview.net/forum?id=apl2nYU8FS"
+      ],
+      "category": "es_understanding",
+      "description_zh": "以Z-score归一化ES的随机微分方程及局部低秩几何解释小种群效率、奖励先升后降和遗忘，并报告语言模型全参数漂移实验；属ES机理研究。NeurIPS官方条目已核实，论文首次公开日期待核实。",
+      "description_en": "Models normalized ES with stochastic differential equations and local low-rank geometry to explain small-population efficiency, reward rise-and-decay and forgetting, with full-parameter LM drift experiments. ES mechanism research; NeurIPS listing verified, earliest paper release unverified.",
+      "method": "Z-score归一化权重扰动ES、有限时间弱SDE近似与局部低秩曲率分析。",
+      "backpropagation": "所分析ES更新无需反传；理论假设和比较过程不能据摘要外推为全流程无梯度。",
+      "persistent_parameters": "实验报告LM全参数更新；具体模块及实现细节待全文复核。",
+      "relevance": "高：直接分析梯度无关LM参数优化。",
+      "uncertainties": "本次取得官方摘要，PDF与OpenReview全文访问受限；先收录并明确需核实假设、模块和首次公开日期。页面datePublished=2026-09-25并非已核实论文首发。跨平台更早首发与代码实现待核实，作者结果未独立复现。",
+      "venue": "NeurIPS 2026 official poster verified",
+      "date_status": "first_public_unverified",
+      "official_page_metadata": {
+        "@context": "https://schema.org/",
+        "@type": "CreativeWork",
+        "name": "Adaptive and Neutral Theory of Evolution Strategies for Large Language Models",
+        "creditText": "NeurIPS 2026",
+        "author": [
+          {
+            "@type": "Person",
+            "name": "Soma Yokoi"
+          },
+          {
+            "@type": "Person",
+            "name": "Issei Sato"
+          }
+        ],
+        "datePublished": "2026-09-25",
+        "dateModified": "2026-11-30"
+      },
+      "first_public": null,
+      "decision": "included",
+      "key": "review202612039"
+    },
+    {
+      "id": "zof2",
+      "title": "ZO-F2: Low-Variance Fisher Preconditioner via Bilinear Estimation for Zeroth-Order Optimization",
+      "authors": [
+        "Hiroshi Sawada",
+        "Yuya Hikima",
+        "Kenta Niwa"
+      ],
+      "date": "unknown",
+      "url": "https://neurips.cc/virtual/2026/poster/153380",
+      "sources": [
+        "https://neurips.cc/virtual/2026/poster/153380",
+        "https://group.ntt/en/topics/2026/12/03/neurips2026.html"
+      ],
+      "category": "related_unverified",
+      "description_zh": "用扰动的双线性组合低方差估计Fisher预条件器，并以白化形成稳定零阶更新。官方摘要确认通用模型黑箱训练，LM实验及模块尚未核实，按机制边界关联研究收录；12月3日机构报道不算论文首发。",
+      "description_en": "Estimates Fisher preconditioners through bilinear perturbation combinations and uses whitening for stable ZO updates. Official abstract verifies generic black-box model training; LM experiments and modules remain unverified. Related boundary work; the December 3 institutional report is not the paper's first release.",
+      "method": "双线性Fisher估计、扰动配对组合、白化预条件零阶更新。",
+      "backpropagation": "所提算法以零阶评估估计预条件器；全实验管线是否含梯度准备待全文核实。",
+      "persistent_parameters": "官方摘要确认模型从零训练；目标模型类型、LM模块及持久参数粒度待核实。",
+      "relevance": "中低：通用零阶预条件与LM优化有方法关联，尚不计直接LM主线。",
+      "uncertainties": "全文、LM实验、Fisher估计实现、样本复用独立性与首发日期待核实。官方页面元数据不能代替论文版本历史。跨平台更早首发与代码实现待核实，作者结果未独立复现。",
+      "venue": "NeurIPS 2026 official poster verified",
+      "date_status": "first_public_unverified",
+      "official_page_metadata": {
+        "@context": "https://schema.org/",
+        "@type": "CreativeWork",
+        "name": "ZO-F2: Low-Variance Fisher Preconditioner via Bilinear Estimation for Zeroth-Order Optimization",
+        "creditText": "NeurIPS 2026",
+        "author": [
+          {
+            "@type": "Person",
+            "name": "Hiroshi Sawada"
+          },
+          {
+            "@type": "Person",
+            "name": "Yuya Hikima"
+          },
+          {
+            "@type": "Person",
+            "name": "Kenta Niwa"
+          }
+        ],
+        "datePublished": "2026-09-25",
+        "dateModified": "2026-11-24",
+        "image": "/media/PosterPDFs/NeurIPS%202026/153380.png?t=1794210906.7516284",
+        "thumbnailUrl": "/media/PosterPDFs/NeurIPS%202026/153380-thumb.png?t=1793249020.967445"
+      },
+      "first_public": null,
+      "decision": "included",
+      "key": "review2026120310"
+    }
+  ],
+  "duplicates": [
+    {
+      "title": "ENGINE: Endogenous Variational MultiScale Optimization for Zeroth-Order LLM Fine-Tuning",
+      "decision": "already_cataloged"
+    },
+    {
+      "title": "Powering Up Zeroth-Order Training via Subspace Gradient Orthogonalization",
+      "decision": "already_cataloged"
+    },
+    {
+      "title": "The Cost of Mismatch: Noise Amplification in Zeroth-Order Reinforcement Learning",
+      "decision": "already_cataloged"
+    },
+    {
+      "title": "Trust the Direction, Search the Step: Zero-and-First-Order Methods for LLM Fine-Tuning",
+      "decision": "already_cataloged"
+    },
+    {
+      "title": "Zeroth-Order Sharpness-Aware Learning with Exponential Tilting",
+      "decision": "already_cataloged"
+    },
+    {
+      "title": "Accelerating LLM Pretraining with Zeroth-Order Curvature on Idle Serving Compute",
+      "decision": "already_cataloged"
+    }
+  ],
+  "excluded_or_record_only": [
+    {
+      "id": "2603.03597",
+      "title": "NuMuon: Nuclear-Norm-Constrained Muon for Compressible LLM Training",
+      "url": "https://arxiv.org/abs/2603.03597",
+      "authors": [
+        "Hadi Mohaghegh Dolatabadi",
+        "Thalaiyasingam Ajanthan",
+        "Sameera Ramasinghe",
+        "Chamin P Hewa Koneputugodage",
+        "Shamane Siriwardhana",
+        "Violetta Shevchenko",
+        "Karol Pajak",
+        "James Snewin",
+        "Gil Avraham",
+        "Alexander Long"
+      ],
+      "first_arxiv": "2026-03-04T00:10:14Z",
+      "decision": "not_included_no_verified_gradient_free_component",
+      "reason": "NuMuon is a first-order optimizer with nuclear-norm constraints. A third-party ZO-topic grouping is insufficient evidence of a gradient-free mechanism. This is not a blanket exclusion of model compression."
+    }
+  ],
+  "counts": {
+    "before": 315,
+    "after": 325,
+    "added": 10,
+    "arxiv_v1_in_window": 5,
+    "historical_backfill": 3,
+    "first_public_unverified": 2,
+    "core_pac_zo_and_es_mechanism": 2,
+    "related": 8
+  },
+  "original_worktree_sha256": {
+    "README.md": "593695c8d764ba83c3ea65d55a5a6d3d3fbbeb5a3e4c4a1906a6d6a48332bcd0",
+    "README_zh.md": "b3eac1a2f413cfa079a5aa4d74b4dfd6ecda58fd75461a2d013a0fd02a3f24b1",
+    "data/papers.json": "fa1b593478a52ee91b47aa4a61a03648af5136045136fa3af152c6d1def0e0c6",
+    "papers.bib": "c597a2d1546259baa8881fa6826d1fdee65e77080508d1e4ad526ec8f166f088",
+    "scripts/generate_catalog.py": "57aad6922c1df1606fc76a589244eec05247161401da9f3d1237eb28a62c90e7",
+    "data/literature_reviews/2026-10-18-current-status.md": "aad8be9ad2dfe0f6783bacdf98a28c4056c943afbebd9fa363c02add13966029"
+  },
+  "source_metadata": [
+    {
+      "id": "2611.39858",
+      "title": [
+        "Edits Without Abilities: Weight-Space Programming on a Small Vision-Language Model"
+      ],
+      "authors": [
+        "Hennara, Khalil",
+        "Hreden, Muhammad",
+        "Chrouf, Sara",
+        "AlModhayan, Safwan"
+      ],
+      "publication": [
+        "2026/11/29"
+      ],
+      "history": "Submission history From: Sara Chrouf [ view email ] [v1] Sun, 29 Nov 2026 16:47:59 UTC (56 KB)"
+    },
+    {
+      "id": "2611.36676",
+      "title": [
+        "How Much Weight Can Your LLM Bench? Benchmarking Weight-Space Programming on Open Language Models"
+      ],
+      "authors": [
+        "Moreira, Pedro",
+        "Lumburovska, Leonida"
+      ],
+      "publication": [
+        "2026/11/26"
+      ],
+      "history": "Submission history From: Pedro Moreira [ view email ] [v1] Thu, 26 Nov 2026 21:59:49 UTC (138 KB)"
+    },
+    {
+      "id": "2611.37841",
+      "title": [
+        "Generalization, Explainability and Limitation of Weight-Space Programming"
+      ],
+      "authors": [
+        "Sharifi-Zarchi, Ali",
+        "Bahmani, Amir"
+      ],
+      "publication": [
+        "2026/11/27"
+      ],
+      "history": "Submission history From: Ali Sharifi-Zarchi [ view email ] [v1] Fri, 27 Nov 2026 18:03:35 UTC (206 KB) [v2] Mon, 30 Nov 2026 18:52:30 UTC (231 KB)"
+    },
+    {
+      "id": "2611.37936",
+      "title": [
+        "Bench the Weights: Can AI Agents Debug Neural Networks?"
+      ],
+      "authors": [
+        "Faro, Robin",
+        "Lopardo, Antonio",
+        "Miele, Andrea",
+        "Lucchi, Aurelien",
+        "Bogunovic, Ilija"
+      ],
+      "publication": [
+        "2026/11/27"
+      ],
+      "history": "Submission history From: Robin Faro [ view email ] [v1] Fri, 27 Nov 2026 18:57:10 UTC (1,009 KB)"
+    },
+    {
+      "id": "2611.35132",
+      "title": [
+        "Shared Subspace Correction for Multi-Label Classification with Vision-Language Encoders"
+      ],
+      "authors": [
+        "Thiagarajan, Jayaraman J."
+      ],
+      "publication": [
+        "2026/11/25"
+      ],
+      "history": "Submission history From: Jayaraman J. Thiagarajan [ view email ] [v1] Wed, 25 Nov 2026 19:20:21 UTC (141 KB)"
+    },
+    {
+      "id": "2611.39535",
+      "title": [
+        "A Primer on Matrix Subspace Optimization"
+      ],
+      "authors": [
+        "Jin, Yihan",
+        "Zhang, Hengrui",
+        "Wu, Wenxuan",
+        "Zeng, Jiaqi",
+        "Zhang, Zixin",
+        "Yuan, Kun"
+      ],
+      "publication": [
+        "2026/11/29"
+      ],
+      "history": "Submission history From: Hengrui Zhang [ view email ] [v1] Sun, 29 Nov 2026 10:44:48 UTC (1,293 KB)"
+    },
+    {
+      "id": "2605.06505",
+      "title": [
+        "PACZero: PAC-Private Fine-Tuning of Language Models via Sign Quantization"
+      ],
+      "authors": [
+        "Ertan, Murat Bilgehan",
+        "Zhu, Xiaochen",
+        "Nguyen, Phuong Ha",
+        "van Dijk, Marten",
+        "Devadas, Srinivas"
+      ],
+      "publication": [
+        "2026/05/07"
+      ],
+      "history": "Submission history From: Murat Bilgehan Ertan [ view email ] [v1] Thu, 7 May 2026 16:20:20 UTC (48 KB) [v2] Sun, 24 May 2026 15:32:48 UTC (48 KB) [v3] Fri, 6 Nov 2026 08:59:31 UTC (69 KB)"
+    },
+    {
+      "id": "2510.06627",
+      "title": [
+        "POME: Post Optimization Model Edit via Muon-style Projection"
+      ],
+      "authors": [
+        "Liu, Yong",
+        "Fu, Di",
+        "Luo, Yang",
+        "Zhu, Zirui",
+        "Cheng, Minhao",
+        "Hsieh, Cho-Jui",
+        "You, Yang"
+      ],
+      "publication": [
+        "2025/10/08"
+      ],
+      "history": "Submission history From: Yong Liu [ view email ] [v1] Wed, 8 Oct 2025 04:20:11 UTC (79 KB)"
+    },
+    {
+      "id": "2603.03597",
+      "title": [
+        "NuMuon: Nuclear-Norm-Constrained Muon for Compressible LLM Training"
+      ],
+      "authors": [
+        "Dolatabadi, Hadi Mohaghegh",
+        "Ajanthan, Thalaiyasingam",
+        "Ramasinghe, Sameera",
+        "Koneputugodage, Chamin P Hewa",
+        "Siriwardhana, Shamane",
+        "Shevchenko, Violetta",
+        "Pajak, Karol",
+        "Snewin, James",
+        "Avraham, Gil",
+        "Long, Alexander"
+      ],
+      "publication": [
+        "2026/03/04"
+      ],
+      "history": "Submission history From: Hadi Mohaghegh Dolatabadi [ view email ] [v1] Wed, 4 Mar 2026 00:10:14 UTC (6,663 KB)"
+    }
+  ],
+  "coverage": {
+    "discovery": "Explicit zeroth-order, gradient-free, derivative-free, evolution strategies, weight-space programming and exact method titles. No generic LM corpus or bulk conference-submission lists.",
+    "queries": [
+      "zeroth-order LLM after:2026-11-26 before:2026-12-04",
+      "gradient-free language model after:2026-11-26 before:2026-12-04",
+      "evolution strategies fine-tuning after:2026-11-26 before:2026-12-04",
+      "weight-space programming site:arxiv.org after:2026-11-26 before:2026-12-04",
+      "Explicit titles from a ZO-topic lead, checked individually against NeurIPS official pages and canonical catalog"
+    ],
+    "limitations": "OpenReview exact-title queries did not verify new submissions; Adaptive OpenReview full text required verification. Official NeurIPS poster HTML and abstract were accessible through curl, but two paper PDFs were not obtained. ZO-F2 LM experiments unverified. No exhaustive conference/homepage coverage claimed."
+  },
+  "scope_notes": [
+    "OpenWSP skill tasks denote ordinary model capabilities, not skill generation, libraries, retrieval or composition; no keyword-only exclusion.",
+    "SSC corrects stored prototypes and calibration states rather than input prompt tokens; encoder neural weights stay frozen.",
+    "Matrix primer is explicitly related/hybrid theory, not an empirically validated new ZO LM optimizer.",
+    "NTT December 3 report and conference-page metadata are not treated as first paper releases."
+  ]
+}
