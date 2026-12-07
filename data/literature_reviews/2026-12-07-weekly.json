@@ -1,0 +1,464 @@
+{
+  "checked_at": "2026-12-07",
+  "window": {
+    "start": "2026-11-30",
+    "end": "2026-12-07",
+    "basis": "primary-page publication dates, with uncertainty retained"
+  },
+  "base_commit": "79b0e6874fbac1c0a1464b00da30228a25c18464",
+  "rows": [
+    {
+      "id": "2612.01168",
+      "category": "related_agent_training",
+      "description_zh": "CoreTab（正文亦称CoreWSP）由固定语言模型读取训练数据并直接编写稀疏ReLU预测器的持久权重，按开发集反馈修订，部署时只保留预测器。构造协议禁止梯度与迭代拟合，梯度训练仅作对照；语言模型参数不更新。",
+      "description_en": "CoreTab (also called CoreWSP in the body) uses a fixed LLM to engineer persistent sparse ReLU predictor weights from data and development feedback. Construction forbids gradient fitting; gradient training is a separate control. The LLM is not updated.",
+      "method": "基于数据统计与开发集评估的神经权重直接编写。",
+      "backpropagation": "所提构造协议无；梯度训练对照与教师模型准备另行区分。",
+      "persistent_parameters": "是，表格预测器的稀疏ReLU网络权重；编辑器语言模型固定。",
+      "relevance": "关联研究：语言模型编写其他神经网络参数，不属于语言模型自身参数零阶微调。",
+      "uncertainties": "摘要CoreTab与正文CoreWSP命名不一致；拟合禁令的执行、开发集预算和计时公平性待核实。 跨平台更早首发、代码实现及作者实验结论尚未独立复核。",
+      "title": "Neural Engineering with Weight-Space Programming: Efficient Tabular Predictors Built by LLMs",
+      "authors": [
+        "Janis Zenkner",
+        "Christian Bartelt",
+        "Markus Herre",
+        "Mihail Birsan"
+      ],
+      "url": "https://arxiv.org/abs/2612.01168",
+      "arxiv_v1": "2026-12-01T07:25:14Z",
+      "date": "2026-12",
+      "sources": [
+        "https://arxiv.org/abs/2612.01168",
+        "https://arxiv.org/html/2612.01168v1"
+      ],
+      "date_status": "arxiv_v1_in_window",
+      "decision": "included",
+      "key": "review202612071",
+      "first_public": null
+    },
+    {
+      "id": "2612.02470",
+      "category": "related_hybrid",
+      "date_status": "date_conflict_unverified",
+      "description_zh": "固定语言模型直接编辑Cell2Sentence生物语言模型的持久权重并编写小型分类器；编辑沙箱禁止自动微分，但部分目标模型经过先行微调。简单标记基因列表往往达到或超过编辑效果，按关联混合研究保留。",
+      "description_en": "A fixed LLM directly edits Cell2Sentence weights and constructs small classifiers with autograd disabled in the editing sandbox. Some targets are prepared by prior fine-tuning. Simple marker-gene lists often match or exceed the edits; retained as related hybrid work.",
+      "method": "受前向评估约束的局部权重编写与闭式编辑。",
+      "backpropagation": "编辑阶段无；14M目标模型先行微调需与无梯度编辑阶段区分。",
+      "persistent_parameters": "是，405M C2S内部权重（禁止嵌入、输出层与最终归一化编辑）、14M模型可编辑权重及从零构造分类器；编辑器固定。",
+      "relevance": "生物语言模型参数编辑的关联研究，非通用零阶优化算法。",
+      "uncertainties": "2612编号与原始页面/正文标注2026-11-09矛盾，真实首次公开日期待核实，不算确定本周新增；细胞相关性、预训练数据重叠与简单基线优势需复核。 跨平台更早首发、代码实现及作者实验结论尚未独立复核。",
+      "title": "Initial Controlled Studies of Weight Space Programming in Biological Foundation Models",
+      "authors": [
+        "Daanish Qureshi",
+        "Aakash Patel",
+        "Syed Asad Rizvi",
+        "David van Dijk"
+      ],
+      "url": "https://arxiv.org/abs/2612.02470",
+      "arxiv_v1": "2026-11-09T17:32:25Z",
+      "date": "unknown",
+      "sources": [
+        "https://arxiv.org/abs/2612.02470",
+        "https://arxiv.org/html/2612.02470v1"
+      ],
+      "decision": "included",
+      "key": "review202612072",
+      "first_public": null
+    },
+    {
+      "id": "2611.33426",
+      "category": "related_agent_training",
+      "description_zh": "固定语言模型智能体对Qwen2.5-Math-1.5B实施局部权重修复、MLP神经元剪枝及删层修复，确实改变持久模型参数。作者的独立检验显示方程任务BLEU增益主要反映符号形式对齐，不能据此认定求解正确率提高。",
+      "description_en": "A fixed LLM agent persistently repairs Qwen2.5-Math-1.5B weights, prunes MLP neurons and repairs layer removal. The authors' substitution check attributes equation BLEU gains to notation alignment rather than improved correctness; matched procedural controls explain much of the benefit.",
+      "method": "前向评估引导的稀疏权重编辑、结构剪枝和岭回归分类器写入。",
+      "backpropagation": "原始摘要确认直接参数编辑和闭式对照；全文与全部工具是否禁用反传仍待核实，不将其标作已证实纯零阶主线。",
+      "persistent_parameters": "是，目标语言模型局部权重、MLP神经元和层结构；执行编辑的语言模型固定。",
+      "relevance": "语言模型参数编辑与压缩的关联智能体研究。提示输入仅作对照，不以提示优化为核心。",
+      "uncertainties": "全文HTML未取得，需核读完整反传限制、控制实验及隐藏测试协议；较早首发与代码待核实。 跨平台更早首发、代码实现及作者实验结论尚未独立复核。",
+      "title": "Scalpel and Brush: Pruning and Targeted Weight Editing of a Small Language Model by a Single LLM Agent",
+      "authors": [
+        "Sergei Koltcov",
+        "Vera Ignatenko",
+        "Anton Surkov",
+        "Rabie Abdultawab Ramadan"
+      ],
+      "url": "https://arxiv.org/abs/2611.33426",
+      "arxiv_v1": "2026-11-24T20:48:19Z",
+      "date": "2026-11",
+      "sources": [
+        "https://arxiv.org/abs/2611.33426"
+      ],
+      "date_status": "historical_backfill",
+      "decision": "included",
+      "key": "review202612073",
+      "first_public": null
+    },
+    {
+      "id": "2612.05434",
+      "category": "related_agent_training",
+      "description_zh": "Weights2Fix用固定语言模型智能体通过评估反馈持久修改基础设施图像分割网络权重，执行故障修复、压缩与适配，沙箱记录和重放编辑。方法无梯度更新；目标是视觉分割网络，语言模型本身不训练。",
+      "description_en": "Weights2Fix uses a fixed LLM agent to persistently edit infrastructure segmentation networks for repair, compression and adaptation, with logged and replayable edits and no gradient updates. Target models are vision networks; the LLM is unchanged.",
+      "method": "带审计的前向评估引导权重编辑、剪枝、量化及归一化重校准。",
+      "backpropagation": "维护阶段无，初始网络预训练和训练型基线单独区分。",
+      "persistent_parameters": "是，图像分割网络可编辑权重；部分适配工具还修改归一化状态。具体每次会话编辑张量待日志核查。",
+      "relevance": "语言模型驱动的神经参数维护关联研究，不计为语言模型权重优化主线。",
+      "uncertainties": "作者注明投稿Automation in Construction，未核实录用；故障注入代表性、等评估预算随机搜索及健康网络收益边界待复核。 跨平台更早首发、代码实现及作者实验结论尚未独立复核。",
+      "title": "Weights2Fix: Training-free maintenance of infrastructure segmentation networks by an LLM agent that edits their weights",
+      "authors": [
+        "Aisha Ajmal",
+        "Elyas Asadi Shamsabadi",
+        "Luming Shen",
+        "Daniel Dias-da-Costa"
+      ],
+      "url": "https://arxiv.org/abs/2612.05434",
+      "arxiv_v1": "2026-12-03T10:30:28Z",
+      "date": "2026-12",
+      "sources": [
+        "https://arxiv.org/abs/2612.05434",
+        "https://arxiv.org/html/2612.05434v1"
+      ],
+      "date_status": "arxiv_v1_in_window",
+      "decision": "included",
+      "key": "review202612074",
+      "first_public": null
+    },
+    {
+      "id": "prose",
+      "title": "Private Zeroth-Order Optimization via Scalar Exchange for Federated Learning",
+      "authors": [
+        "Youming Tao",
+        "Shuzhen Chen",
+        "Zhangqing Zheng",
+        "Kai Li",
+        "Falko Dressler"
+      ],
+      "url": "https://www.tkn.tu-berlin.de/bib/tao2026prose/tao2026prose.pdf",
+      "sources": [
+        "https://www.tkn.tu-berlin.de/bib/tao2026prose/",
+        "https://www.tkn.tu-berlin.de/bib/tao2026prose/tao2026prose.pdf"
+      ],
+      "date": "unknown",
+      "date_status": "first_public_unverified",
+      "category": "zo_systems",
+      "description_zh": "PROSE以共享随机方向和加噪方向系数进行联邦零阶训练，同一私有系数同时驱动客户端持久权重更新和服务器重构；包含OPT-125M全参数微调，无反向传播。作者提出记录级差分隐私分析；保证与通信量需按论文威胁模型理解。",
+      "description_en": "PROSE reuses privatized directional coefficients for persistent local ZO updates and server reconstruction along shared random directions, including full-parameter OPT-125M fine-tuning without backpropagation. Privacy and uplink claims are conditional on the stated threat model and protocol.",
+      "method": "共享随机种子、方向有限差分、系数裁剪与加噪、联邦标量交换。",
+      "backpropagation": "所提零阶训练无；一阶基线另行区分。",
+      "persistent_parameters": "是，客户端与全局OPT-125M全参数模型；另有MNIST实验。",
+      "relevance": "高：直接语言模型参数零阶联邦优化，收录zo_systems。",
+      "uncertainties": "机构书目标题为PROSE: Private Scalar-Exchange Federated Zeroth-Order Optimization，PDF标题不同，作为同一论文别名去重；书目注明AioT 2026待出版，首次公开日期与最终出版状态待核实，会议月份不作首发。 跨平台更早首发、代码实现及作者实验结论尚未独立复核。",
+      "aliases": [
+        "PROSE: Private Scalar-Exchange Federated Zeroth-Order Optimization"
+      ],
+      "decision": "included",
+      "key": "review202612075",
+      "first_public": null
+    },
+    {
+      "id": "surrogates",
+      "title": "LLM Weight Editing of Scientific Surrogates",
+      "authors": [
+        "Sriram Murali"
+      ],
+      "url": "https://www.alphaxiv.org/abs/2612.llm-weight-editing-scientific-surrogates",
+      "sources": [
+        "https://www.alphaxiv.org/abs/2612.llm-weight-editing-scientific-surrogates"
+      ],
+      "date": "2026-12",
+      "reported_public_date": "2026-12-05",
+      "date_status": "original_page_date_in_window",
+      "category": "related_agent_training",
+      "description_zh": "固定语言模型根据少量含噪观测直接修改预训练科学代理神经网络的持久权重，无梯度适配。原始预印本页面确认化学反应与动力学任务；语言模型不更新，已有代理模型预训练与梯度微调基线另行区分。",
+      "description_en": "A fixed LLM directly edits persistent neural surrogate weights from sparse noisy observations without gradient adaptation. The original preprint page describes synthetic reaction and dynamics tasks. LLM weights stay fixed; surrogate pretraining and gradient baselines are separate.",
+      "method": "科学动力学推理引导的代理网络权重直接编写与前向试验。",
+      "backpropagation": "所提编辑适配无；目标模型预训练和梯度基线使用反传。完整工具限制待全文核实。",
+      "persistent_parameters": "是，科学代理神经网络权重；具体输入层/输出层编辑策略待核实；编辑器固定。",
+      "relevance": "关联研究：直接神经参数编辑，非语言模型自身参数优化。",
+      "uncertainties": "alphaXiv独立预印本，未核实正式录用及全文全部细节；原始页标注12月5日，跨平台更早发布待核实；合成系统结果不能外推真实实验或通用科学发现。 跨平台更早首发、代码实现及作者实验结论尚未独立复核。",
+      "decision": "included",
+      "key": "review202612076",
+      "first_public": null
+    }
+  ],
+  "updated_existing": [
+    {
+      "id": "2612.07143",
+      "title": "GaNsZO: Gauss-Newton Step-sized Zeroth-Order Optimization for Memory-Efficient LLM Fine-Tuning",
+      "authors": [
+        "Xuanlin Yang",
+        "Zhoutong Wu",
+        "Pengyun Yue",
+        "Kun Yuan",
+        "Zhouchen Lin"
+      ],
+      "url": "https://arxiv.org/abs/2612.07143",
+      "arxiv_v1": "2026-12-04T09:30:00Z",
+      "date_status": "existing_october_entry_new_arxiv_version",
+      "decision": "updated_existing",
+      "category": "related_hybrid",
+      "description_zh": "GaNsZO以有限差分估计参数更新方向，并以方向高斯—牛顿曲率缩放步长；默认实现对最后隐藏状态之后的外层损失做局部自动微分以计算曲率，不是全程无反传。持久更新OPT/Llama模型权重，另有LoRA等配置；按混合方法收录，提示前缀仅属附加实验。",
+      "method": "有限差分方向与局部自动微分的高斯—牛顿曲率步长。",
+      "backpropagation": "有：第4.2节与附录B.3明确默认外层损失自动微分；不对全部骨干执行端到端反传。",
+      "persistent_parameters": "是，OPT/Llama参数，另含LoRA配置；各实验可训练张量需按实现逐项核实。",
+      "relevance": "已收录语言模型参数优化论文，本次核实版本与机制，不增加篇数。",
+      "uncertainties": "纯前向表述需限定：参数方向使用有限差分，曲率计算仍含局部反传。代码、各配置模块与较早版本差异待核实。",
+      "before": {
+        "title": "GaNsZO: Gauss-Newton Step-sized Zeroth-Order Optimization for Memory-Efficient LLM Fine-Tuning",
+        "category": "zo_directions",
+        "date": "2026",
+        "description_en": "GaNsZO selects zeroth-order step sizes with a Gauss-Newton-inspired rule for memory-efficient LLM fine-tuning.",
+        "description_zh": "GaNsZO 以受高斯—牛顿启发的规则选择零阶步长，用于内存高效的大语言模型微调。",
+        "resources_en": "[paper](https://openreview.net/forum?id=iNHpKDFZRy) · code not located · ![ICLR 2027 Submission](https://img.shields.io/badge/ICLR_2027-Submission-lightgrey) · OpenReview public on 2026-10-03; cross-platform first public date unverified; cycle backfill outside the 2026-10-04–2026-10-11 window",
+        "resources_zh": "[论文](https://openreview.net/forum?id=iNHpKDFZRy) · 未找到代码 · ![ICLR 2027 投稿](https://img.shields.io/badge/ICLR_2027-Submission-lightgrey) · OpenReview 于 2026-10-03 公开；跨平台首次公开日期待核实；属 2026-10-04–2026-10-11 窗口外的周期补收录"
+      },
+      "after": {
+        "title": "GaNsZO: Gauss-Newton Step-sized Zeroth-Order Optimization for Memory-Efficient LLM Fine-Tuning",
+        "category": "related_hybrid",
+        "date": "2026",
+        "description_en": "GaNsZO persistently updates OPT/Llama weights with finite-difference directions and Gauss-Newton-scaled steps. Its default curvature computation uses local outer-loss autodiff after the last hidden state, so it is classified as hybrid rather than entirely backpropagation-free. LoRA and prefix configurations are additional experiments.",
+        "description_zh": "GaNsZO以有限差分估计参数更新方向，并以方向高斯—牛顿曲率缩放步长；默认实现对最后隐藏状态之后的外层损失做局部自动微分以计算曲率，不是全程无反传。持久更新OPT/Llama模型权重，另有LoRA等配置；按混合方法收录，提示前缀仅属附加实验。",
+        "resources_en": "[paper](https://openreview.net/forum?id=iNHpKDFZRy) · code not located · ![ICLR 2027 Submission](https://img.shields.io/badge/ICLR_2027-Submission-lightgrey) · OpenReview public on 2026-10-03; cross-platform first public date unverified; cycle backfill outside the 2026-10-04–2026-10-11 window / [arXiv version](https://arxiv.org/abs/2612.07143) / arXiv v1 2026-12-04T09:30:00Z / existing October OpenReview entry; not a new first release",
+        "resources_zh": "[论文](https://openreview.net/forum?id=iNHpKDFZRy) · 未找到代码 · ![ICLR 2027 投稿](https://img.shields.io/badge/ICLR_2027-Submission-lightgrey) · OpenReview 于 2026-10-03 公开；跨平台首次公开日期待核实；属 2026-10-04–2026-10-11 窗口外的周期补收录 / [arXiv版本](https://arxiv.org/abs/2612.07143) / arXiv v1 2026-12-04T09:30:00Z / 已有十月OpenReview条目，非本周新首发"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.07143",
+        "https://arxiv.org/html/2612.07143v1"
+      ]
+    },
+    {
+      "id": "2612.03361",
+      "title": "Stabilizing Zeroth-Order Fine-Tuning of Mixture-of-Experts via One-Sided Estimation and Expert Replay",
+      "authors": [
+        "Huanyi Xie",
+        "Liangyu Wang",
+        "Youming Tao",
+        "Xinhai Wang",
+        "Di Wang"
+      ],
+      "url": "https://arxiv.org/abs/2612.03361",
+      "arxiv_v1": "2026-12-02T08:05:53Z",
+      "date_status": "existing_october_entry_new_arxiv_version",
+      "decision": "updated_existing",
+      "category": "zo_directions",
+      "description_zh": "ZOMoE以前向单边估计持久更新MoE非路由器参数；同次更新内复用未扰动前向选择的专家索引，下一次刷新，路由器权重冻结但连续路由系数仍重算。所提更新无反传，一阶基线另行区分。",
+      "method": "共享基线单边有限差分、专家索引重放、方向系数标准化与裁剪。",
+      "backpropagation": "所提更新无；AdamW及一阶LoRA基线另行区分。",
+      "persistent_parameters": "是，MoE非路由器可训练权重；路由器权重冻结，评估时正常动态选专家。",
+      "relevance": "已收录语言模型参数优化论文，本次核实版本与机制，不增加篇数。",
+      "uncertainties": "需区分冻结路由器与固定专家路径；主基线训练路由器，冻结路由器对照需单独比较。代码和较早版本差异待核实。",
+      "before": {
+        "title": "Stabilizing Zeroth-Order Fine-Tuning of Mixture-of-Experts via One-Sided Estimation and Expert Replay",
+        "category": "zo_directions",
+        "date": "2026",
+        "description_en": "Combines one-sided estimation and expert replay to stabilize zeroth-order fine-tuning of mixture-of-experts models.",
+        "description_zh": "结合单边估计与专家重放，稳定混合专家模型的零阶微调。",
+        "resources_en": "[paper](https://openreview.net/forum?id=kw1764GtFE) · code not located · ![ICLR 2027 Submission](https://img.shields.io/badge/ICLR_2027-Submission-lightgrey) · OpenReview public on 2026-10-03; cross-platform first public date unverified; cycle backfill outside the 2026-10-04–2026-10-11 window",
+        "resources_zh": "[论文](https://openreview.net/forum?id=kw1764GtFE) · 未找到代码 · ![ICLR 2027 投稿](https://img.shields.io/badge/ICLR_2027-Submission-lightgrey) · OpenReview 于 2026-10-03 公开；跨平台首次公开日期待核实；属 2026-10-04–2026-10-11 窗口外的周期补收录"
+      },
+      "after": {
+        "title": "Stabilizing Zeroth-Order Fine-Tuning of Mixture-of-Experts via One-Sided Estimation and Expert Replay",
+        "category": "zo_directions",
+        "date": "2026",
+        "description_en": "ZOMoE persistently updates non-router MoE parameters using one-sided forward estimates. It replays clean expert indices within an update and refreshes them next time; router weights remain frozen while continuous routing coefficients are recomputed. Proposed updates use no backpropagation; first-order baselines are separate.",
+        "description_zh": "ZOMoE以前向单边估计持久更新MoE非路由器参数；同次更新内复用未扰动前向选择的专家索引，下一次刷新，路由器权重冻结但连续路由系数仍重算。所提更新无反传，一阶基线另行区分。",
+        "resources_en": "[paper](https://openreview.net/forum?id=kw1764GtFE) · code not located · ![ICLR 2027 Submission](https://img.shields.io/badge/ICLR_2027-Submission-lightgrey) · OpenReview public on 2026-10-03; cross-platform first public date unverified; cycle backfill outside the 2026-10-04–2026-10-11 window / [arXiv version](https://arxiv.org/abs/2612.03361) / arXiv v1 2026-12-02T08:05:53Z / existing October OpenReview entry; not a new first release",
+        "resources_zh": "[论文](https://openreview.net/forum?id=kw1764GtFE) · 未找到代码 · ![ICLR 2027 投稿](https://img.shields.io/badge/ICLR_2027-Submission-lightgrey) · OpenReview 于 2026-10-03 公开；跨平台首次公开日期待核实；属 2026-10-04–2026-10-11 窗口外的周期补收录 / [arXiv版本](https://arxiv.org/abs/2612.03361) / arXiv v1 2026-12-02T08:05:53Z / 已有十月OpenReview条目，非本周新首发"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.03361",
+        "https://arxiv.org/html/2612.03361v1"
+      ]
+    }
+  ],
+  "duplicates": [
+    {
+      "id": "2612.07143",
+      "title": "GaNsZO: Gauss-Newton Step-sized Zeroth-Order Optimization for Memory-Efficient LLM Fine-Tuning",
+      "reason": "Existing OpenReview entry; updated rather than duplicated"
+    },
+    {
+      "id": "2612.03361",
+      "title": "Stabilizing Zeroth-Order Fine-Tuning of Mixture-of-Experts via One-Sided Estimation and Expert Replay",
+      "reason": "Existing OpenReview entry; updated rather than duplicated"
+    }
+  ],
+  "excluded_or_record_only": [
+    {
+      "title": "How Weight-Space Programming Works",
+      "url": "https://www.datacamp.com/tutorial/how-weight-space-programming-works",
+      "decision": "record_only",
+      "reason": "教程，非新增原始研究论文"
+    },
+    {
+      "title": "wsp",
+      "url": "https://github.com/mfaseehuddin/wsp",
+      "decision": "record_only",
+      "reason": "实验框架仓库，未核实独立新论文及首发日期，不将工具条目计入论文"
+    },
+    {
+      "title": "weightspace",
+      "url": "https://pypi.org/project/weightspace/",
+      "decision": "record_only",
+      "reason": "工具包，非新增原始论文"
+    },
+    {
+      "title": "Boosting One-Point Derivative-Free Online Optimization via Residual Feedback",
+      "url": "https://openreview.net/references/pdf?id=QuXWXbW__9",
+      "decision": "not_included",
+      "reason": "搜索命中为ICLR 2021旧通用优化论文，近期抓取非首发，未核实直接语言模型相关性"
+    },
+    {
+      "title": "Reasoning as Gradient: Scaling MLE Agents Beyond Tree Search",
+      "url": "https://aclanthology.org/2026.findings-acl.438/",
+      "decision": "record_only",
+      "reason": "旧ACL页面命中，当前摘要线索不足以确认智能体自身或目标模型持久参数更新；不据搜索词自动收录，具体训练证据待核实"
+    }
+  ],
+  "counts": {
+    "before": 325,
+    "after": 331,
+    "added": 6,
+    "updated_existing": 2,
+    "original_page_dates_in_window": 3,
+    "historical_backfill": 1,
+    "first_public_unverified_or_conflicting": 2,
+    "main_category_added": 1,
+    "related_added": 5,
+    "confirmed_new_first_release_count": null
+  },
+  "original_worktree_sha256": {
+    "README.md": "593695c8d764ba83c3ea65d55a5a6d3d3fbbeb5a3e4c4a1906a6d6a48332bcd0",
+    "README_zh.md": "b3eac1a2f413cfa079a5aa4d74b4dfd6ecda58fd75461a2d013a0fd02a3f24b1",
+    "data/papers.json": "fa1b593478a52ee91b47aa4a61a03648af5136045136fa3af152c6d1def0e0c6",
+    "papers.bib": "c597a2d1546259baa8881fa6826d1fdee65e77080508d1e4ad526ec8f166f088",
+    "scripts/generate_catalog.py": "57aad6922c1df1606fc76a589244eec05247161401da9f3d1237eb28a62c90e7",
+    "data/literature_reviews/2026-10-18-current-status.md": "aad8be9ad2dfe0f6783bacdf98a28c4056c943afbebd9fa363c02add13966029"
+  },
+  "source_metadata": [
+    {
+      "id": "2612.07143",
+      "title": [
+        "GaNsZO: Gauss-Newton Step-sized Zeroth-Order Optimization for Memory-Efficient LLM Fine-Tuning"
+      ],
+      "authors": [
+        "Yang, Xuanlin",
+        "Wu, Zhoutong",
+        "Yue, Pengyun",
+        "Yuan, Kun",
+        "Lin, Zhouchen"
+      ],
+      "publication": [
+        "2026/12/04"
+      ],
+      "history": "Submission history From: Xuanlin Yang [ view email ] [v1] Fri, 4 Dec 2026 09:30:00 UTC (376 KB)",
+      "abstract": "Abstract: Fine-tuning large language models at scale is increasingly constrained by the memory cost of backpropagation. Zeroth-order (ZO) optimizers (e.g., MeZO) alleviate this bottleneck by relying solely on forward passes, but they often suffer from slow convergence. Recent works such as HiZOO utilize diagonal Hessian estimators as preconditioner for acceleration, yet this incurs additional memory costs comparable to training parameters. Moreover, the noisy diagonal Hessian estimates often lead to training instabilities. In this work, we introduce the \\textbf{Ga}uss-\\textbf{N}ewton \\textbf{s}tepsized \\textbf{Z}eroth-\\textbf{O}rder (GaNsZO) algorithm, a \\emph{memory- and computation-efficient} ZO optimizer. GaNsZO estimates the directional second derivative along the descent direction and uses it as a stepsize scaling factor, reducing memory overhead while improving robustness. To estimate efficiently, GaNsZO exploits the model's composite structure and computes Gauss-Newton quadratic form along that direction, saving one forward pass compared to standard central-difference schemes. Empirically, on OPT and Llama models, GaNsZO consistently outperforms HiZOO in terms of accuracy and training stability. In certain tasks (e.g., SST-2), GaNsZO approaches the performance of first-order fine-tuning. In terms of efficiency, GaNsZO reduces memory consumption by up to 43\\% compared to HiZOO, while requiring significantly fewer forward passes to reach comparable loss, leading to up to $6\\times$ end-to-end speedup in selected settings. Finally, we show that GaNsZO combines naturally with PEFT and recent ZO techniques (e.g., LOZO) and produces further improvements. "
+    },
+    {
+      "id": "2612.03361",
+      "title": [
+        "Stabilizing Zeroth-Order Fine-Tuning of Mixture-of-Experts via One-Sided Estimation and Expert Replay"
+      ],
+      "authors": [
+        "Xie, Huanyi",
+        "Wang, Liangyu",
+        "Tao, Youming",
+        "Wang, Xinhai",
+        "Wang, Di"
+      ],
+      "publication": [
+        "2026/12/02"
+      ],
+      "history": "Submission history From: Huanyi Xie [ view email ] [v1] Wed, 2 Dec 2026 08:05:53 UTC (599 KB)",
+      "abstract": "Abstract: Zeroth-order (ZO) optimization enables memory-efficient fine-tuning through forward loss queries. In sparse mixture-of-experts (MoE) models, however, parameter perturbations can change the experts selected for a token. This path inconsistency mixes continuous parameter effects with discrete routing changes in finite-difference estimates. We propose ZOMoE, a ZO fine-tuning algorithm that combines expert replay with one-sided estimation. At each update, an unperturbed forward pass records the selected expert indices. Perturbed queries reuse these indices while recomputing routing coefficients and other continuous computations. The next update begins with a fresh unperturbed forward pass to refresh expert selections; router parameters remain frozen. The recording pass also supplies a shared loss baseline, so replay adds no forward queries to the one-sided estimator. Mathematically, we isolate the term introduced by expert switching in the finite-difference estimate and show that expert replay removes this term. Across two sparse MoE backbones and six downstream tasks, ZOMoE achieves the highest average accuracy among the evaluated ZO methods, accelerates loss descent, and adds negligible memory or runtime overhead. "
+    },
+    {
+      "id": "2612.01168",
+      "title": [
+        "Neural Engineering with Weight-Space Programming: Efficient Tabular Predictors Built by LLMs"
+      ],
+      "authors": [
+        "Zenkner, Janis",
+        "Bartelt, Christian",
+        "Herre, Markus",
+        "Birsan, Mihail"
+      ],
+      "publication": [
+        "2026/12/01"
+      ],
+      "history": "Submission history From: Janis Zenkner [ view email ] [v1] Tue, 1 Dec 2026 07:25:14 UTC (156 KB)",
+      "abstract": "Abstract: Tabular foundation models (TFMs) are the most accurate tabular predictors, but they pay for this accuracy at every prediction: each query conditions on the training data again, and the data, or a cache derived from them, must ship with the model. Cheaper predictors, such as tree ensembles and distilled networks, give up accuracy, and all of them set their parameters by optimisation. We ask whether a small predictor obtained without optimisation can strike a better balance. We propose CoreTab, a weight space programming (WSP) framework in which a general-purpose large language model (LLM) agent engineers every weight of a sparse ReLU network from the training data, under a contract that forbids fitting. Only this network is deployed; it needs no LLM, no training data and no cache. On 30 binary classification tasks from TabArena, the engineered networks lie on the Pareto front of ROC-AUC and inference time. With a median of 238 nonzero weights, they are level with an EBM, a tuned RealMLP and default CatBoost and slightly behind tuned CatBoost; they predict faster than every tree model on the same CPU and 238x faster than TabPFN-3.5 with a KV cache on a GPU. Trained by gradient descent, the same architecture is worse on 22 of 30 tasks, which supports our hypothesis that what holds small networks back is how their weights are set. Finally, given TabPFN-3.5 as a teacher, an engineered student is as accurate as a distilled MLP while remaining sparser and faster. "
+    },
+    {
+      "id": "2612.02470",
+      "title": [
+        "Initial Controlled Studies of Weight Space Programming in Biological Foundation Models"
+      ],
+      "authors": [
+        "Qureshi, Daanish",
+        "Patel, Aakash",
+        "Rizvi, Syed Asad",
+        "van Dijk, David"
+      ],
+      "publication": [
+        "2026/11/09"
+      ],
+      "history": "Submission history From: Daanish Qureshi [ view email ] [v1] Mon, 9 Nov 2026 17:32:25 UTC (483 KB)",
+      "abstract": "Abstract: Weight-space programming asks a large language model (LLM) to change a network by writing its weights, with no gradients or training. Unlike traditional weight updates through optimizers and stochastic gradient descent, weight-space programming provides the potential to make directed edits to neural network weights that achieve targeted objectives such as improved performance or steerable generation. Biological domains such as transcriptomics are prime examples of where controllable generation can benefit model behavior and performance, controlling class predictions or improving performance by editing weight dependence on certain inputs. In this work, we conduct an initial study of the ability of the LLM GPT-6 Astra to perform weight-space edits on transcriptomic foundation models, specifically Cell2Sentence (C2S). Natural killer (NK), B and dendritic cells were held out of the fine-tuning of a small 14M C2S model, whose base model had seen their expression but never their names, and in this model GPT-6 Astra was able to change 256 to 768 weights, which raised recall on those unseen labels from 0 before the edit to a median over 3 sessions of 0.787 for NK cells (range 0.043 to 0.931), 0.336 for B cells (0.076 to 0.393) and 0.495 for dendritic cells (0.248 to 0.581). A marker gene list written by the same LLM, with no model at all, recovers more of these cells than the edits do: set to give the label to as many other cells as each edit did, its median recall is 0.967 for NK, 0.927 for B and 0.866 for dendritic. These results represent an initial demonstration of zero-shot behavior induced in biological foundation models through weight-space editing, and raise an interesting direction of language-guided weight-space editing for targeted behaviors, while showing that in these tests the edits did not exceed a simple marker-list baseline. "
+    },
+    {
+      "id": "2611.33426",
+      "title": [
+        "Scalpel and Brush: Pruning and Targeted Weight Editing of a Small Language Model by a Single LLM Agent"
+      ],
+      "authors": [
+        "Koltcov, Sergei",
+        "Ignatenko, Vera",
+        "Surkov, Anton",
+        "Ramadan, Rabie Abdultawab"
+      ],
+      "publication": [
+        "2026/11/24"
+      ],
+      "history": "Submission history From: Vera Ignatenko [ view email ] [v1] Tue, 24 Nov 2026 20:48:19 UTC (1,064 KB)",
+      "abstract": "Abstract: It has recently been shown that an LLM can itself edit the weights of a language model, yet it remains unclear which part of such a result is due to the agent and which part is reproduced by a random edit of the same shape, by an instruction in the prompt, or by a standard procedure without an LLM. We unify repair and pruning as sparse weight edits to optimize a metric we specify, using BLEU as an example: three tasks -- targeted weight repair (\"brush\"), structured MLP neuron pruning (\"scalpel\", zeroing pruned weights), and layer removal with repair - are assigned to a DeepSeek Harness agent powered by DeepSeek-V4.1-Flash, with up to 50 dev evaluations. We study Qwen2.5-Math-1.5B-Instruct in three independent runs per task, with final evaluation on two hidden splits. On ordinary differential equations, changing at most 0.0084% of weights raised test BLEU by 24-32% on second-order equations and by a factor of 1.8-2.5 on equations with polynomial right-hand sides. An independent substitution check showed that higher BLEU reflects notation alignment rather than improved correctness. Masks that remove 12.5-15% of MLP neurons shrink the model by 9.4-11.2% with mean BLEU loss of at most 0.01 on both hidden splits, whereas standard pruning with equal shares per layer failed the constraint at all tested shares. On seven-class GoEmotions classification, edits raise macro-F1 from 0.100 to 0.396-0.451 on test and from 0.175 to 0.455-0.476 on holdout. A ridge-based classifier written into agent-selected weight rows yields macro-F1 of 0.424 and 0.464. Pruning search with the same evaluation limit removes 15.9% of neurons versus 14-21.4% for agent runs passing the hidden check. Standard procedures without an LLM reproduce much of the performance once given the location and form of intervention found by the agent; a comparison of agentic and non-agentic search remains open. "
+    },
+    {
+      "id": "2612.05434",
+      "title": [
+        "Weights2Fix: Training-free maintenance of infrastructure segmentation networks by an LLM agent that edits their weights"
+      ],
+      "authors": [
+        "Ajmal, Aisha",
+        "Shamsabadi, Elyas Asadi",
+        "Shen, Luming",
+        "Dias-da-Costa, Daniel"
+      ],
+      "publication": [
+        "2026/12/03"
+      ],
+      "history": "Submission history From: Daniel Dias-Da-Costa [ view email ] [v1] Thu, 3 Dec 2026 10:30:28 UTC (646 KB)",
+      "abstract": "Abstract: Segmentation networks deployed to inspect civil infrastructure lose accuracy when their weights are corrupted, compressed for edge devices or exposed to new imaging conditions, and retraining is often impractical on site. This paper proposes Weights2Fix, a unified and auditable framework for maintaining such networks, in which a large language model (LLM) agent edits their weights without gradients, in a sandbox that logs and replays every edit. Weights2Fix was assessed on five tasks across eleven infrastructure, disaster and land-cover datasets. The agent restored 73% of 131 damaged networks, against 14% for a rule-based repair, retained more accuracy than training-free quantisation and pruning in most cases and, given normalisation recalibration as a tool, was the best adaptation method in 19 of 30 cases, using a small set of labelled images of the new condition. It outperformed an equal-budget random search in 181 of 225 cases, but barely improved healthy, well-trained networks. "
+    }
+  ],
+  "coverage": {
+    "discovery": "Explicit zeroth-order, gradient-free, derivative-free, evolution strategies, random search with weights, weight-space programming, and exact method titles. No generic LM corpus or bulk conference-submission downloads.",
+    "queries": [
+      "zeroth-order language December 2026",
+      "evolution strategies language December 2026",
+      "gradient-free language after:2026-11-30 before:2026-12-08",
+      "weight-space programming after:2026-11-30 before:2026-12-08",
+      "site:openreview.net zeroth-order after:2026-11-30",
+      "site:arxiv.org derivative-free language after:2026-11-30 before:2026-12-08",
+      "zeroth-order site:neurips.cc/virtual/2026",
+      "gradient-free site:aclanthology.org 2026",
+      "exact candidate titles and author institution publications"
+    ],
+    "limitations": "Search-index coverage is limited. No newly published OpenReview submission was independently verified. Some NeurIPS paths blocked by robots. Scalpel full-text HTML unavailable; scientific surrogate details verified from original preprint page, not full PDF. Biology metadata internally inconsistent. Do not infer first release from indexing or conference month."
+  },
+  "scope_notes": [
+    "No prompt/skill-core work added. Agent-related additions persistently write neural parameters; no frozen-LLM external-artifact-only optimization added.",
+    "CoreTab/CoreWSP naming discrepancy retained.",
+    "PROSE institutional bibliography and PDF titles retained as aliases.",
+    "GaNsZO moved from zo_directions to related_hybrid due explicit outer-loss autodiff."
+  ]
+}

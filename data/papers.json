@@ -624,10 +624,10 @@
     "title": "Stabilizing Zeroth-Order Fine-Tuning of Mixture-of-Experts via One-Sided Estimation and Expert Replay",
     "category": "zo_directions",
     "date": "2026",
-    "description_en": "Combines one-sided estimation and expert replay to stabilize zeroth-order fine-tuning of mixture-of-experts models.",
-    "description_zh": "结合单边估计与专家重放，稳定混合专家模型的零阶微调。",
-    "resources_en": "[paper](https://openreview.net/forum?id=kw1764GtFE) · code not located · ![ICLR 2027 Submission](https://img.shields.io/badge/ICLR_2027-Submission-lightgrey) · OpenReview public on 2026-10-03; cross-platform first public date unverified; cycle backfill outside the 2026-10-04–2026-10-11 window",
-    "resources_zh": "[论文](https://openreview.net/forum?id=kw1764GtFE) · 未找到代码 · ![ICLR 2027 投稿](https://img.shields.io/badge/ICLR_2027-Submission-lightgrey) · OpenReview 于 2026-10-03 公开；跨平台首次公开日期待核实；属 2026-10-04–2026-10-11 窗口外的周期补收录"
+    "description_en": "ZOMoE persistently updates non-router MoE parameters using one-sided forward estimates. It replays clean expert indices within an update and refreshes them next time; router weights remain frozen while continuous routing coefficients are recomputed. Proposed updates use no backpropagation; first-order baselines are separate.",
+    "description_zh": "ZOMoE以前向单边估计持久更新MoE非路由器参数；同次更新内复用未扰动前向选择的专家索引，下一次刷新，路由器权重冻结但连续路由系数仍重算。所提更新无反传，一阶基线另行区分。",
+    "resources_en": "[paper](https://openreview.net/forum?id=kw1764GtFE) · code not located · ![ICLR 2027 Submission](https://img.shields.io/badge/ICLR_2027-Submission-lightgrey) · OpenReview public on 2026-10-03; cross-platform first public date unverified; cycle backfill outside the 2026-10-04–2026-10-11 window / [arXiv version](https://arxiv.org/abs/2612.03361) / arXiv v1 2026-12-02T08:05:53Z / existing October OpenReview entry; not a new first release",
+    "resources_zh": "[论文](https://openreview.net/forum?id=kw1764GtFE) · 未找到代码 · ![ICLR 2027 投稿](https://img.shields.io/badge/ICLR_2027-Submission-lightgrey) · OpenReview 于 2026-10-03 公开；跨平台首次公开日期待核实；属 2026-10-04–2026-10-11 窗口外的周期补收录 / [arXiv版本](https://arxiv.org/abs/2612.03361) / arXiv v1 2026-12-02T08:05:53Z / 已有十月OpenReview条目，非本周新首发"
   },
   {
     "title": "Sample-Adaptive Zeroth-Order Post-Training",
@@ -739,12 +739,12 @@
   },
   {
     "title": "GaNsZO: Gauss-Newton Step-sized Zeroth-Order Optimization for Memory-Efficient LLM Fine-Tuning",
-    "category": "zo_directions",
+    "category": "related_hybrid",
     "date": "2026",
-    "description_en": "GaNsZO selects zeroth-order step sizes with a Gauss-Newton-inspired rule for memory-efficient LLM fine-tuning.",
-    "description_zh": "GaNsZO 以受高斯—牛顿启发的规则选择零阶步长，用于内存高效的大语言模型微调。",
-    "resources_en": "[paper](https://openreview.net/forum?id=iNHpKDFZRy) · code not located · ![ICLR 2027 Submission](https://img.shields.io/badge/ICLR_2027-Submission-lightgrey) · OpenReview public on 2026-10-03; cross-platform first public date unverified; cycle backfill outside the 2026-10-04–2026-10-11 window",
-    "resources_zh": "[论文](https://openreview.net/forum?id=iNHpKDFZRy) · 未找到代码 · ![ICLR 2027 投稿](https://img.shields.io/badge/ICLR_2027-Submission-lightgrey) · OpenReview 于 2026-10-03 公开；跨平台首次公开日期待核实；属 2026-10-04–2026-10-11 窗口外的周期补收录"
+    "description_en": "GaNsZO persistently updates OPT/Llama weights with finite-difference directions and Gauss-Newton-scaled steps. Its default curvature computation uses local outer-loss autodiff after the last hidden state, so it is classified as hybrid rather than entirely backpropagation-free. LoRA and prefix configurations are additional experiments.",
+    "description_zh": "GaNsZO以有限差分估计参数更新方向，并以方向高斯—牛顿曲率缩放步长；默认实现对最后隐藏状态之后的外层损失做局部自动微分以计算曲率，不是全程无反传。持久更新OPT/Llama模型权重，另有LoRA等配置；按混合方法收录，提示前缀仅属附加实验。",
+    "resources_en": "[paper](https://openreview.net/forum?id=iNHpKDFZRy) · code not located · ![ICLR 2027 Submission](https://img.shields.io/badge/ICLR_2027-Submission-lightgrey) · OpenReview public on 2026-10-03; cross-platform first public date unverified; cycle backfill outside the 2026-10-04–2026-10-11 window / [arXiv version](https://arxiv.org/abs/2612.07143) / arXiv v1 2026-12-04T09:30:00Z / existing October OpenReview entry; not a new first release",
+    "resources_zh": "[论文](https://openreview.net/forum?id=iNHpKDFZRy) · 未找到代码 · ![ICLR 2027 投稿](https://img.shields.io/badge/ICLR_2027-Submission-lightgrey) · OpenReview 于 2026-10-03 公开；跨平台首次公开日期待核实；属 2026-10-04–2026-10-11 窗口外的周期补收录 / [arXiv版本](https://arxiv.org/abs/2612.07143) / arXiv v1 2026-12-04T09:30:00Z / 已有十月OpenReview条目，非本周新首发"
   },
   {
     "title": "Displacement-Aware Subspace Adaptation for Muon-Style Zeroth-Order Fine-Tuning",
@@ -2923,5 +2923,59 @@
     "description_zh": "用扰动的双线性组合低方差估计Fisher预条件器，并以白化形成稳定零阶更新。官方摘要确认通用模型黑箱训练，LM实验及模块尚未核实，按机制边界关联研究收录；12月3日机构报道不算论文首发。",
     "resources_en": "[paper](https://neurips.cc/virtual/2026/poster/153380) / first release unverified / earlier first release unverified / NeurIPS 2026 official poster verified",
     "resources_zh": "[论文](https://neurips.cc/virtual/2026/poster/153380) / 首次公开待核实 / 更早首发待核实 / NeurIPS 2026 official poster verified"
+  },
+  {
+    "title": "Neural Engineering with Weight-Space Programming: Efficient Tabular Predictors Built by LLMs",
+    "category": "related_agent_training",
+    "date": "2026-12",
+    "description_en": "CoreTab (also called CoreWSP in the body) uses a fixed LLM to engineer persistent sparse ReLU predictor weights from data and development feedback. Construction forbids gradient fitting; gradient training is a separate control. The LLM is not updated.",
+    "description_zh": "CoreTab（正文亦称CoreWSP）由固定语言模型读取训练数据并直接编写稀疏ReLU预测器的持久权重，按开发集反馈修订，部署时只保留预测器。构造协议禁止梯度与迭代拟合，梯度训练仅作对照；语言模型参数不更新。",
+    "resources_en": "[paper](https://arxiv.org/abs/2612.01168) / 2026-12-01T07:25:14Z / arxiv_v1_in_window / code and final publication unverified",
+    "resources_zh": "[论文](https://arxiv.org/abs/2612.01168) / 2026-12-01T07:25:14Z / arxiv_v1_in_window / 代码与最终出版状态待核实"
+  },
+  {
+    "title": "Initial Controlled Studies of Weight Space Programming in Biological Foundation Models",
+    "category": "related_hybrid",
+    "date": "unknown",
+    "description_en": "A fixed LLM directly edits Cell2Sentence weights and constructs small classifiers with autograd disabled in the editing sandbox. Some targets are prepared by prior fine-tuning. Simple marker-gene lists often match or exceed the edits; retained as related hybrid work.",
+    "description_zh": "固定语言模型直接编辑Cell2Sentence生物语言模型的持久权重并编写小型分类器；编辑沙箱禁止自动微分，但部分目标模型经过先行微调。简单标记基因列表往往达到或超过编辑效果，按关联混合研究保留。",
+    "resources_en": "[paper](https://arxiv.org/abs/2612.02470) / 2026-11-09T17:32:25Z / date_conflict_unverified / code and final publication unverified",
+    "resources_zh": "[论文](https://arxiv.org/abs/2612.02470) / 2026-11-09T17:32:25Z / date_conflict_unverified / 代码与最终出版状态待核实"
+  },
+  {
+    "title": "Scalpel and Brush: Pruning and Targeted Weight Editing of a Small Language Model by a Single LLM Agent",
+    "category": "related_agent_training",
+    "date": "2026-11",
+    "description_en": "A fixed LLM agent persistently repairs Qwen2.5-Math-1.5B weights, prunes MLP neurons and repairs layer removal. The authors' substitution check attributes equation BLEU gains to notation alignment rather than improved correctness; matched procedural controls explain much of the benefit.",
+    "description_zh": "固定语言模型智能体对Qwen2.5-Math-1.5B实施局部权重修复、MLP神经元剪枝及删层修复，确实改变持久模型参数。作者的独立检验显示方程任务BLEU增益主要反映符号形式对齐，不能据此认定求解正确率提高。",
+    "resources_en": "[paper](https://arxiv.org/abs/2611.33426) / 2026-11-24T20:48:19Z / historical_backfill / code and final publication unverified",
+    "resources_zh": "[论文](https://arxiv.org/abs/2611.33426) / 2026-11-24T20:48:19Z / historical_backfill / 代码与最终出版状态待核实"
+  },
+  {
+    "title": "Weights2Fix: Training-free maintenance of infrastructure segmentation networks by an LLM agent that edits their weights",
+    "category": "related_agent_training",
+    "date": "2026-12",
+    "description_en": "Weights2Fix uses a fixed LLM agent to persistently edit infrastructure segmentation networks for repair, compression and adaptation, with logged and replayable edits and no gradient updates. Target models are vision networks; the LLM is unchanged.",
+    "description_zh": "Weights2Fix用固定语言模型智能体通过评估反馈持久修改基础设施图像分割网络权重，执行故障修复、压缩与适配，沙箱记录和重放编辑。方法无梯度更新；目标是视觉分割网络，语言模型本身不训练。",
+    "resources_en": "[paper](https://arxiv.org/abs/2612.05434) / 2026-12-03T10:30:28Z / arxiv_v1_in_window / code and final publication unverified",
+    "resources_zh": "[论文](https://arxiv.org/abs/2612.05434) / 2026-12-03T10:30:28Z / arxiv_v1_in_window / 代码与最终出版状态待核实"
+  },
+  {
+    "title": "Private Zeroth-Order Optimization via Scalar Exchange for Federated Learning",
+    "category": "zo_systems",
+    "date": "unknown",
+    "description_en": "PROSE reuses privatized directional coefficients for persistent local ZO updates and server reconstruction along shared random directions, including full-parameter OPT-125M fine-tuning without backpropagation. Privacy and uplink claims are conditional on the stated threat model and protocol.",
+    "description_zh": "PROSE以共享随机方向和加噪方向系数进行联邦零阶训练，同一私有系数同时驱动客户端持久权重更新和服务器重构；包含OPT-125M全参数微调，无反向传播。作者提出记录级差分隐私分析；保证与通信量需按论文威胁模型理解。",
+    "resources_en": "[paper](https://www.tkn.tu-berlin.de/bib/tao2026prose/tao2026prose.pdf) / first public date unverified / first_public_unverified / code and final publication unverified",
+    "resources_zh": "[论文](https://www.tkn.tu-berlin.de/bib/tao2026prose/tao2026prose.pdf) / 首次公开日期待核实 / first_public_unverified / 代码与最终出版状态待核实"
+  },
+  {
+    "title": "LLM Weight Editing of Scientific Surrogates",
+    "category": "related_agent_training",
+    "date": "2026-12",
+    "description_en": "A fixed LLM directly edits persistent neural surrogate weights from sparse noisy observations without gradient adaptation. The original preprint page describes synthetic reaction and dynamics tasks. LLM weights stay fixed; surrogate pretraining and gradient baselines are separate.",
+    "description_zh": "固定语言模型根据少量含噪观测直接修改预训练科学代理神经网络的持久权重，无梯度适配。原始预印本页面确认化学反应与动力学任务；语言模型不更新，已有代理模型预训练与梯度微调基线另行区分。",
+    "resources_en": "[paper](https://www.alphaxiv.org/abs/2612.llm-weight-editing-scientific-surrogates) / 2026-12-05 / original_page_date_in_window / code and final publication unverified",
+    "resources_zh": "[论文](https://www.alphaxiv.org/abs/2612.llm-weight-editing-scientific-surrogates) / 2026-12-05 / original_page_date_in_window / 代码与最终出版状态待核实"
   }
 ]
