@@ -10,7 +10,7 @@
     "Wee Sun Lee"
   ],
   "first_public": "2026-08-18T03:03:53Z",
-  "decision": "按用户范围暂不收录；完整条目与书目可恢复",
+  "decision": "已恢复；用户2026-12-07明确指示：放进来吧",
   "uncertainty": "本轮依据原始摘要核查；将来若用户解除提示/技能范围限制，可从归档恢复并重读正文。",
   "date": "2026-11-03",
   "paper": {
@@ -24,5 +24,8 @@
   },
   "bibtex": "@article{zheng2026agenticesopt,\n  title={Agentic ESOpt: Fine-Tuning Long-Horizon LLM Agents with Minimal GPU Memory Requirements},\n  author={Zheng, Zhi and Chen, Rongsheng and Ba, Yunpeng and Wang, Zhenkun and Teh, Yee Whye and Lee, Wee Sun},\n  journal={arXiv preprint arXiv:2608.17310}, year={2026},\n  url={https://arxiv.org/abs/2608.17310}\n}",
   "prior_history": "Previously present in published main at 65a3b1e2af5e406a4efca71704d9cff564d2c3b6",
-  "restore_instructions": "Restore the archived seven-field record and BibTeX only after the user lifts the scope restriction, then regenerate both catalogs and recheck duplicates."
+  "restore_instructions": "Already restored to es_multi_turn by explicit paper-specific user exception on 2026-12-07. Do not defer solely for prompt/skill co-evolution. Other scope restrictions remain active.",
+  "historical_decision": "按用户范围暂不收录；完整条目与书目可恢复",
+  "restored_at": "2026-12-07",
+  "restored_title": "Agentic ESOpt: Fine-Tuning Long-Horizon LLM Agents with Minimal GPU Requirements"
 }

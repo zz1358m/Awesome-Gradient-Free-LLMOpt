@@ -81,6 +81,7 @@ ES 和双点 ZO 都可以看作平滑目标函数的估计方法，但现有大�
 
 | 日期 | 论文 | 核心贡献 | 资源 |
 |---|---|---|---|
+| 2026-08 | **Agentic ESOpt: Fine-Tuning Long-Horizon LLM Agents with Minimal GPU Requirements** | 全参数ES以完整智能体轨迹奖励加权参数扰动，持久更新语言模型策略，所提ES更新无反向传播。框架同时支持提示词、上下文与技能共同演化。按用户2026-12-07对此论文的明确例外恢复，保留共同演化的方法边界。 | [论文](https://arxiv.org/abs/2608.17310) · [代码](https://github.com/zz1358m/Agentic-ESOpt) · 2026-08 · [ICLR 2027 投稿](https://openreview.net/forum?id=LfIpbuIKLb) / [arXiv v2](https://arxiv.org/abs/2608.17310v2) / 2026-12-07恢复；arXiv初版2026-08-18，非新首发 |
 | 2026-10 | **Asynchrony Is Nearly Free for Evolution Strategies on Long-Horizon LLM Agentic Tasks** | v2以Qwen3-4B-Instruct-2507在WebShop上研究有界延迟异步全参数高斯ES，参数更新无需反传；v1的Qwen2.5及终端任务记录另存版本档案。首发2026-10-03，10月14日改题与修订不计新论文；每条件训练次数及真实耗时收益仍需谨慎核实。 | [论文](https://arxiv.org/abs/2610.04196v2) / [v1历史](https://arxiv.org/abs/2610.04196v1) / [原条目代码](https://github.com/Bhoy1/async-es) / 首发2026-10-03 UTC；2026-10-14修订，不计新论文 |
 | 2026-08 | **Cooperative Coevolution for Resource-Constrained Agentic LLM Post-Training** | CoPES逐步重新划分模型参数子空间，以奖励评估扰动并协作更新各参数组，无需反传；实验持久后训练Qwen3.5-4B工具调用智能体。8月3日历史补收录；共同演化对象为参数子空间，并非技能或提示。AAAI 2027仅为作者投稿声明，录用未核实。 | [论文](https://arxiv.org/abs/2608.02391) / [方法原文](https://arxiv.org/html/2608.02391) / [代码，未审查](https://github.com/MetaronWang/CoPES) / 窗口外补收录 / 2026-08-03T15:34:45Z |
 

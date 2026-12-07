@@ -27,6 +27,8 @@ Do not edit content between the `GENERATED CATALOG` markers directly. The genera
 
 ## Scope checks
 
+Paper-specific user exception (2026-12-07): retain **Agentic ESOpt** (arXiv:2608.17310; OpenReview:LfIpbuIKLb) in es_multi_turn. The user explicitly restored this paper after reviewing its persistent full-parameter ES training and prompt/context/skill co-evolution. Describe both mechanisms truthfully; do not defer it solely for that co-evolution. Other prompt/skill scope restrictions remain active. See data/literature_reviews/2026-12-07-agentic-esopt-restored.json.
+
 Core ES/ZO sections require persistent LLM parameters, adapters, structured parameter subspaces, or quantized weights, with function evaluations, a zeroth-order estimator, evolutionary selection, or a population ES update.
 
 Related sections cover accurately labeled hybrid training, closed-form/statistical adaptation, inference-time mechanisms, model attacks and measurements, merging/compression, and other paper-specific boundaries that survive the temporary exceptions below. Prompt/context-centered optimization, skill-centered work, and frozen-LLM feedback loops over external artifacts do not enter a related section while those exceptions remain active. Do not include papers that merely use “evolving” as rhetoric without a concrete method connection. Record each model, proposer, scorer/verifier, surrogate, trained parameter set, and external artifact separately, and mark missing parameter-training facts as unverified.

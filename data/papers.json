@@ -2304,6 +2304,15 @@
     "resources_zh": "[论文](https://doi.org/10.1109/CICN67655.2025.11368000) / 首次公开日期待核实 / 待核实 / 代码待核实"
   },
   {
+    "title": "Agentic ESOpt: Fine-Tuning Long-Horizon LLM Agents with Minimal GPU Requirements",
+    "category": "es_multi_turn",
+    "date": "2026-08",
+    "description_en": "Full-parameter ES persistently updates the LLM policy with reward-weighted parameter perturbations evaluated over complete agent trajectories, without backpropagation in the ES update. The framework also supports prompt/context and skill co-evolution. Restored by explicit paper-specific user exception on 2026-12-07.",
+    "description_zh": "全参数ES以完整智能体轨迹奖励加权参数扰动，持久更新语言模型策略，所提ES更新无反向传播。框架同时支持提示词、上下文与技能共同演化。按用户2026-12-07对此论文的明确例外恢复，保留共同演化的方法边界。",
+    "resources_en": "[paper](https://arxiv.org/abs/2608.17310) · [code](https://github.com/zz1358m/Agentic-ESOpt) · 2026-08 · [ICLR 2027 submission](https://openreview.net/forum?id=LfIpbuIKLb) / [arXiv v2](https://arxiv.org/abs/2608.17310v2) / restored 2026-12-07; first arXiv release 2026-08-18, not a new release",
+    "resources_zh": "[论文](https://arxiv.org/abs/2608.17310) · [代码](https://github.com/zz1358m/Agentic-ESOpt) · 2026-08 · [ICLR 2027 投稿](https://openreview.net/forum?id=LfIpbuIKLb) / [arXiv v2](https://arxiv.org/abs/2608.17310v2) / 2026-12-07恢复；arXiv初版2026-08-18，非新首发"
+  },
+  {
     "title": "Asynchrony Is Nearly Free for Evolution Strategies on Long-Horizon LLM Agentic Tasks",
     "category": "es_multi_turn",
     "date": "2026-10",
