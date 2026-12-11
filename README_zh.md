@@ -6,7 +6,7 @@
 
 主目录关注持久化模型参数，包括完整权重、适配器、低秩子空间和量化权重。提示词核心研究现已暂缓；智能体研究仅在原始来源确认持久训练或合成语言模型、策略模型、适配器或等价神经控制器参数时保留。其他非提示词、非智能体边界研究仍可进入明确标注的关联分类。
 
-**最近一次文献核查：** 2026-12-07
+**最近一次文献核查：** 2026-12-11
 
 [最新 ICLR 2027 核查（覆盖范围有限）](data/literature_reviews/2026-10-11-iclr2027.json) · [2026-10-09 核查记录](data/literature_reviews/2026-10-09.json)。
 
@@ -138,6 +138,7 @@ ES 和双点 ZO 都可以看作平滑目标函数的估计方法，但现有大�
 | 2024 | **Zeroth-Order Fine-Tuning of LLMs with Extreme Sparsity** | 选择 Fisher 敏感参数进行更新，并以低精度保存冻结权重。 | [论文](https://icml.cc/virtual/2024/39663) · [代码](https://github.com/GarlGuo/SensZOQ) · ![ICML 2024 Workshop](https://img.shields.io/badge/ICML_2024-ES--FoMo_II-orange) |
 | 2023 | **Fine-Tuning Language Models with Just Forward Passes** | MeZO 引入原位参数扰动和随机种子重放，使纯前向监督微调达到与推理相当的内存占用。 | [论文](https://proceedings.neurips.cc/paper_files/paper/2023/hash/a627810151be4d13f907ac898ff7e948-Abstract-Conference.html) · [代码](https://github.com/princeton-nlp/MeZO) · ![NeurIPS 2023](https://img.shields.io/badge/NeurIPS-2023-orange) |
 | 待核实 | **Memory Efficient Fine-Tuning of LLMs via Forward-Only Hessian-Free Coordinate Descent** | 按层划分参数块，以零阶块坐标Newton式更新与压缩对角曲率信息持久更新所选层；原始匿名稿摘要支持纯前向方案，准备阶段细节待核实。作者、首发日期及录用状态待核实，不计确定的本周新增。 | [论文](https://openreview.net/forum?id=jMzXLsHdnF) / 首次公开日期待核实 / 待核实 / 代码待核实 |
+| 2026-06 | **Dominant-Layer ZO: A Single Layer Dominates Zeroth-Order Fine-Tuning of LLMs** | Dominant-Layer ZO通过纯前向激活异常值识别模型特定的主导解码层，随后仅以零阶方法持久更新该层，冻结其他层；研究单层适配信号与扰动传播。窗口外历史补收录，不计本周新增。 | [论文](https://arxiv.org/abs/2606.05516) / arXiv初版 2026-06-03T23:42:09Z / 历史补收录 / 代码与录用待核实 |
 
 #### 更优方向与更低方差
 
@@ -468,6 +469,8 @@ ES 和双点 ZO 都可以看作平滑目标函数的估计方法，但现有大�
 | 2026-11 | **Scalpel and Brush: Pruning and Targeted Weight Editing of a Small Language Model by a Single LLM Agent** | 固定语言模型智能体对Qwen2.5-Math-1.5B实施局部权重修复、MLP神经元剪枝及删层修复，确实改变持久模型参数。作者的独立检验显示方程任务BLEU增益主要反映符号形式对齐，不能据此认定求解正确率提高。 | [论文](https://arxiv.org/abs/2611.33426) / 2026-11-24T20:48:19Z / historical_backfill / 代码与最终出版状态待核实 |
 | 2026-12 | **Weights2Fix: Training-free maintenance of infrastructure segmentation networks by an LLM agent that edits their weights** | Weights2Fix用固定语言模型智能体通过评估反馈持久修改基础设施图像分割网络权重，执行故障修复、压缩与适配，沙箱记录和重放编辑。方法无梯度更新；目标是视觉分割网络，语言模型本身不训练。 | [论文](https://arxiv.org/abs/2612.05434) / 2026-12-03T10:30:28Z / arxiv_v1_in_window / 代码与最终出版状态待核实 |
 | 2026-12 | **LLM Weight Editing of Scientific Surrogates** | 固定语言模型根据少量含噪观测直接修改预训练科学代理神经网络的持久权重，无梯度适配。原始预印本页面确认化学反应与动力学任务；语言模型不更新，已有代理模型预训练与梯度微调基线另行区分。 | [论文](https://www.alphaxiv.org/abs/2612.llm-weight-editing-scientific-surrogates) / 2026-12-05 / original_page_date_in_window / 代码与最终出版状态待核实 |
+| 2026-12 | **From Diagnosis to Repair: An Empirical Study of Weight-Space Programming** | 评估固定语言模型对MNIST与Fashion-MNIST分类器的持久参数修复。编辑禁用自动微分，主要有效改动集中在输出层；梯度微调属于独立对照，不能把小分类器修复外推为语言模型能力提升。 | [论文](https://arxiv.org/abs/2612.14947) / arXiv初版 2026-12-09T13:14:39Z / 本周arXiv初版，更早首发待核实 / 代码与录用待核实 |
+| 2026-12 | **BioWSP: LLM Agents are Strong Weight-space Programmers for Diverse Biomedical ML Tasks** | BioWSP由固定语言模型从任务说明直接编写生物医学预测网络全部权重，不查看个体训练样本，允许有限聚合开发反馈。构造禁用梯度和回归拟合，产物为持久神经预测器；语言模型本身不更新。 | [论文](https://arxiv.org/abs/2612.10537) / arXiv初版 2026-12-07T07:48:45Z / 本周arXiv初版，更早首发待核实 / 代码与录用待核实 |
 
 ### 机制待核实的边界研究
 

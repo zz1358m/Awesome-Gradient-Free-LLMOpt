@@ -2986,5 +2986,32 @@
     "description_zh": "固定语言模型根据少量含噪观测直接修改预训练科学代理神经网络的持久权重，无梯度适配。原始预印本页面确认化学反应与动力学任务；语言模型不更新，已有代理模型预训练与梯度微调基线另行区分。",
     "resources_en": "[paper](https://www.alphaxiv.org/abs/2612.llm-weight-editing-scientific-surrogates) / 2026-12-05 / original_page_date_in_window / code and final publication unverified",
     "resources_zh": "[论文](https://www.alphaxiv.org/abs/2612.llm-weight-editing-scientific-surrogates) / 2026-12-05 / original_page_date_in_window / 代码与最终出版状态待核实"
+  },
+  {
+    "title": "From Diagnosis to Repair: An Empirical Study of Weight-Space Programming",
+    "category": "related_agent_training",
+    "description_zh": "评估固定语言模型对MNIST与Fashion-MNIST分类器的持久参数修复。编辑禁用自动微分，主要有效改动集中在输出层；梯度微调属于独立对照，不能把小分类器修复外推为语言模型能力提升。",
+    "description_en": "Studies persistent LLM-directed repairs of MNIST/Fashion-MNIST classifier parameters with editor autograd disabled. Successful edits concentrate in the output layer; gradient fine-tuning is a separate control, and target classifiers are not LLMs.",
+    "date": "2026-12",
+    "resources_en": "[paper](https://arxiv.org/abs/2612.14947) / arXiv v1 2026-12-09T13:14:39Z / arxiv_v1_in_window / earlier release, code and acceptance unverified",
+    "resources_zh": "[论文](https://arxiv.org/abs/2612.14947) / arXiv初版 2026-12-09T13:14:39Z / 本周arXiv初版，更早首发待核实 / 代码与录用待核实"
+  },
+  {
+    "title": "BioWSP: LLM Agents are Strong Weight-space Programmers for Diverse Biomedical ML Tasks",
+    "category": "related_agent_training",
+    "description_zh": "BioWSP由固定语言模型从任务说明直接编写生物医学预测网络全部权重，不查看个体训练样本，允许有限聚合开发反馈。构造禁用梯度和回归拟合，产物为持久神经预测器；语言模型本身不更新。",
+    "description_en": "BioWSP uses fixed LLM agents to construct persistent biomedical predictor weights from task specifications without individual training examples, optionally using aggregate development feedback. Gradient and regression fitting are prohibited; LLM parameters stay fixed.",
+    "date": "2026-12",
+    "resources_en": "[paper](https://arxiv.org/abs/2612.10537) / arXiv v1 2026-12-07T07:48:45Z / arxiv_v1_in_window / earlier release, code and acceptance unverified",
+    "resources_zh": "[论文](https://arxiv.org/abs/2612.10537) / arXiv初版 2026-12-07T07:48:45Z / 本周arXiv初版，更早首发待核实 / 代码与录用待核实"
+  },
+  {
+    "title": "Dominant-Layer ZO: A Single Layer Dominates Zeroth-Order Fine-Tuning of LLMs",
+    "category": "zo_baselines",
+    "description_zh": "Dominant-Layer ZO通过纯前向激活异常值识别模型特定的主导解码层，随后仅以零阶方法持久更新该层，冻结其他层；研究单层适配信号与扰动传播。窗口外历史补收录，不计本周新增。",
+    "description_en": "Dominant-Layer ZO identifies a model-specific decoder layer from forward activation outliers and persistently fine-tunes that layer with ZO updates while freezing the rest. Historical backfill, not a new weekly first release.",
+    "date": "2026-06",
+    "resources_en": "[paper](https://arxiv.org/abs/2606.05516) / arXiv v1 2026-06-03T23:42:09Z / historical_backfill / earlier release, code and acceptance unverified",
+    "resources_zh": "[论文](https://arxiv.org/abs/2606.05516) / arXiv初版 2026-06-03T23:42:09Z / 历史补收录 / 代码与录用待核实"
   }
 ]

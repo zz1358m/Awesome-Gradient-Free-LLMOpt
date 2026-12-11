@@ -1,0 +1,249 @@
+{
+  "checked_at": "2026-12-11T06:11:41Z",
+  "window": {
+    "start": "2026-12-04T06:11:41Z",
+    "end": "2026-12-11T06:11:41Z"
+  },
+  "base_commit": "7b3b39437c0ece9cdde0fb674e50d3b7e49cd954",
+  "rows": [
+    {
+      "id": "2612.14947",
+      "category": "related_agent_training",
+      "description_zh": "评估固定语言模型对MNIST与Fashion-MNIST分类器的持久参数修复。编辑禁用自动微分，主要有效改动集中在输出层；梯度微调属于独立对照，不能把小分类器修复外推为语言模型能力提升。",
+      "description_en": "Studies persistent LLM-directed repairs of MNIST/Fashion-MNIST classifier parameters with editor autograd disabled. Successful edits concentrate in the output layer; gradient fine-tuning is a separate control, and target classifiers are not LLMs.",
+      "method": "前向评估与分析计算引导的局部权重/偏置直接编辑。",
+      "backpropagation": "编辑阶段禁用；目标初始训练和梯度修复对照另行区分。",
+      "persistent_parameters": "是，图像分类器权重与偏置，输出层占主导；编辑器语言模型固定。",
+      "relevance": "关联研究，确实写入神经参数，不属于LLM自身零阶训练。",
+      "uncertainties": "注入故障代表性、输出层简单基线、公平预算及泛化需复核；代码与录用待核实。 更早跨平台首发待核实，作者结果未独立复现。",
+      "title": "From Diagnosis to Repair: An Empirical Study of Weight-Space Programming",
+      "authors": [
+        "Fabian Schmeisser",
+        "Nauman Riaz",
+        "Khola Naseem",
+        "Nabeel Khalid",
+        "Andreas Dengel",
+        "Sheraz Ahmed"
+      ],
+      "url": "https://arxiv.org/abs/2612.14947",
+      "arxiv_v1": "2026-12-09T13:14:39Z",
+      "first_public": null,
+      "date_status": "arxiv_v1_in_window",
+      "key": "review202612111",
+      "sources": [
+        "https://arxiv.org/abs/2612.14947",
+        "https://arxiv.org/html/2612.14947v1"
+      ],
+      "decision": "included"
+    },
+    {
+      "id": "2612.10537",
+      "category": "related_agent_training",
+      "description_zh": "BioWSP由固定语言模型从任务说明直接编写生物医学预测网络全部权重，不查看个体训练样本，允许有限聚合开发反馈。构造禁用梯度和回归拟合，产物为持久神经预测器；语言模型本身不更新。",
+      "description_en": "BioWSP uses fixed LLM agents to construct persistent biomedical predictor weights from task specifications without individual training examples, optionally using aggregate development feedback. Gradient and regression fitting are prohibited; LLM parameters stay fixed.",
+      "method": "知识驱动的权重直接编写与有限聚合评估反馈修订。",
+      "backpropagation": "所提构造阶段无；训练型参考模型另行区分。",
+      "persistent_parameters": "是，线性/可选ReLU支路及序列任务预设神经网络的权重与偏置；编辑器固定。",
+      "relevance": "关联研究：LLM驱动其他神经网络参数构造，非LLM自身参数优化。",
+      "uncertainties": "任务卡信息与预训练知识重叠、开发反馈预算、不同网络族约束与外部数据评估需复核；代码录用待核实。 更早跨平台首发待核实，作者结果未独立复现。",
+      "title": "BioWSP: LLM Agents are Strong Weight-space Programmers for Diverse Biomedical ML Tasks",
+      "authors": [
+        "Yucheng Yuan",
+        "Shuying Cao",
+        "Fang Wu",
+        "Shuaike Shen",
+        "Jiayuan Zhang",
+        "Junhao Zhang",
+        "Ruoan Cao",
+        "Yuanbo Pang",
+        "Xiaomin Li",
+        "Yucheng Wang",
+        "Hangrui Bi",
+        "Sai Praneeth Karimireddy",
+        "Lei Xing"
+      ],
+      "url": "https://arxiv.org/abs/2612.10537",
+      "arxiv_v1": "2026-12-07T07:48:45Z",
+      "first_public": null,
+      "date_status": "arxiv_v1_in_window",
+      "key": "review202612112",
+      "sources": [
+        "https://arxiv.org/abs/2612.10537",
+        "https://arxiv.org/html/2612.10537v1"
+      ],
+      "decision": "included"
+    },
+    {
+      "id": "2606.05516",
+      "category": "zo_baselines",
+      "description_zh": "Dominant-Layer ZO通过纯前向激活异常值识别模型特定的主导解码层，随后仅以零阶方法持久更新该层，冻结其他层；研究单层适配信号与扰动传播。窗口外历史补收录，不计本周新增。",
+      "description_en": "Dominant-Layer ZO identifies a model-specific decoder layer from forward activation outliers and persistently fine-tunes that layer with ZO updates while freezing the rest. Historical backfill, not a new weekly first release.",
+      "method": "前向激活异常层识别、单解码层零阶参数微调。",
+      "backpropagation": "所提前向层识别与零阶更新无；对照与诊断须单独区分。",
+      "persistent_parameters": "是，选定解码层权重；其他语言模型层冻结。具体张量清单待代码复核。",
+      "relevance": "高：直接语言模型参数零阶优化，zo_baselines。",
+      "uncertainties": "主导层跨任务稳定性、与全参数方法公平预算、实现模块和录用待核实；不以会议网页抓取日期当首发。 更早跨平台首发待核实，作者结果未独立复现。",
+      "title": "Dominant-Layer ZO: A Single Layer Dominates Zeroth-Order Fine-Tuning of LLMs",
+      "authors": [
+        "Wanhao Yu",
+        "Ziyan Wang",
+        "Zheng Wang",
+        "Abeer Matar Almalky",
+        "Yihang Zuo",
+        "Shuteng Niu",
+        "Sen Lin",
+        "Adnan Siraj Rakin",
+        "Deliang Fan",
+        "Li Yang"
+      ],
+      "url": "https://arxiv.org/abs/2606.05516",
+      "arxiv_v1": "2026-06-03T23:42:09Z",
+      "first_public": null,
+      "date_status": "historical_backfill",
+      "key": "review202612113",
+      "sources": [
+        "https://arxiv.org/abs/2606.05516",
+        "https://arxiv.org/html/2606.05516v2"
+      ],
+      "decision": "included"
+    }
+  ],
+  "source_metadata": [
+    {
+      "id": "2612.14947",
+      "title": [
+        "From Diagnosis to Repair: An Empirical Study of Weight-Space Programming"
+      ],
+      "authors": [
+        "Schmeisser, Fabian",
+        "Riaz, Nauman",
+        "Naseem, Khola",
+        "Khalid, Nabeel",
+        "Dengel, Andreas",
+        "Ahmed, Sheraz"
+      ],
+      "publication": [
+        "2026/12/09"
+      ],
+      "history": "Submission history From: Fabian Schmeisser [ view email ] [v1] Wed, 9 Dec 2026 13:14:39 UTC (162 KB)",
+      "abstract": "Abstract: Weight-space programming (WSP) involves the direct manipulation of neural network parameters, with large language models (LLMs) offering new possibilities for automating this process. In this work, we investigate the capabilities of current LLMs to repair neural networks without gradient-based training. We evaluate GPT-6 Astra and three open-weight LLMs on MNIST and Fashion-MNIST classifiers with deliberately introduced parameter faults and training-induced deficiencies, varying the information available to the LLMs and the parameters they are permitted to modify. Our results demonstrate that LLMs can reverse parameter faults and construct effective repair strategies even without explicitly identifying the underlying cause of a deficiency. Astra achieves the largest average performance gains on class-imbalanced classifiers when all parameters are editable. When bias adjustments are prohibited, targeted fine-tuning achieves comparable results, with both approaches improving test balanced accuracy by approximately 3.6 percentage points across nine severely undersampled classifiers. Output-layer modifications dominate among evaluated candidates and account for 146 of 147 accepted repairs. These findings highlight the potential of WSP for autonomous repair strategy discovery and motivate further research into the deliberate modification of learned representations. "
+    },
+    {
+      "id": "2612.10537",
+      "title": [
+        "BioWSP: LLM Agents are Strong Weight-space Programmers for Diverse Biomedical ML Tasks"
+      ],
+      "authors": [
+        "Yuan, Yucheng",
+        "Cao, Shuying",
+        "Wu, Fang",
+        "Shen, Shuaike",
+        "Zhang, Jiayuan",
+        "Zhang, Junhao",
+        "Cao, Ruoan",
+        "Pang, Yuanbo",
+        "Li, Xiaomin",
+        "Wang, Yucheng",
+        "Bi, Hangrui",
+        "Karimireddy, Sai Praneeth",
+        "Xing, Lei"
+      ],
+      "publication": [
+        "2026/12/07"
+      ],
+      "history": "Submission history From: YuCheng Yuan [ view email ] [v1] Mon, 7 Dec 2026 07:48:45 UTC (1,391 KB)",
+      "abstract": "Abstract: Can a language model write a working ML predictor, weight by weight, from what it knows? We introduce BioWSP, an agent harness and evaluation suite for biomedical weight-space programming (WSP). From a task card with no training examples, an agent writes every weight of a prescribed network, sees at most N aggregate development reports, and is evaluated on hidden test data. Across 74 tasks in 24 biomedical domains, models constructed by LLM agents without training examples or feedback outperform expert rules in most comparisons and match models trained on dozens to hundreds of labels per class. We additionally show that these models generalize to external datasets without any target feedback, matching or exceeding source-trained references on most of ten targets. Inspection of the written programs and weights reveals sparse, interpretable marker and motif computations, even in 20M-parameter residual networks. Greater network size yields no consistent gain, while limited aggregate feedback generally improves performance. Taken together, these results demonstrate that LLMs can turn biological knowledge into inspectable, transferable predictors that run without the LLM at inference. "
+    },
+    {
+      "id": "2606.05516",
+      "title": [
+        "Dominant-Layer ZO: A Single Layer Dominates Zeroth-Order Fine-Tuning of LLMs"
+      ],
+      "authors": [
+        "Yu, Wanhao",
+        "Wang, Ziyan",
+        "Wang, Zheng",
+        "Almalky, Abeer Matar",
+        "Zuo, Yihang",
+        "Niu, Shuteng",
+        "Lin, Sen",
+        "Rakin, Adnan Siraj",
+        "Fan, Deliang",
+        "Yang, Li"
+      ],
+      "publication": [
+        "2026/06/03"
+      ],
+      "history": "Submission history From: Wanhao Yu [ view email ] [v1] Wed, 3 Jun 2026 23:42:09 UTC (1,380 KB) [v2] Fri, 6 Nov 2026 08:23:09 UTC (1,404 KB)",
+      "abstract": "Abstract: Zeroth-order (ZO) optimization enables memory-efficient fine-tuning of large language models (LLMs) using only forward passes, but it remains unclear how useful adaptation is distributed across layers. In this work, we reveal a surprising phenomenon: ZO fine-tuning is sharply dominated by a single decoding layer. Across multiple LLM families and downstream tasks, fine-tuning this dominant layer alone consistently matches or even exceeds full-model ZO fine-tuning. We further show that the dominant layer is task-agnostic but model-specific, and can be identified before training through a simple inference-only analysis of activation outliers. Specifically, the dominant layer consistently aligns with the first activation-outlier layer in the pre-trained model. To explain this phenomenon, we analyze how perturbation effects propagate under ZO optimization. We find that the dominant layer combines two key properties: high perturbation sensitivity and early placement in the residual stream, allowing perturbation-induced effects to propagate and accumulate through remaining subsequent decoding layers. As a result, this layer produces disproportionately strong and stable optimization signals under forward-only updates. Extensive experiments on LLaMA2-7B and Qwen3-8B across nine benchmarks show that dominant-layer ZO fine-tuning improves average performance over full-model MeZO and LoRA-based ZO fine-tuning while achieving up to 4.52$\\times$ training speedup. "
+    }
+  ],
+  "counts": {
+    "before": 332,
+    "after": 335,
+    "added": 3,
+    "arxiv_v1_in_window": 2,
+    "historical_backfill": 1,
+    "main_category_added": 1,
+    "related_added": 2
+  },
+  "original_worktree_sha256": {
+    "README.md": "593695c8d764ba83c3ea65d55a5a6d3d3fbbeb5a3e4c4a1906a6d6a48332bcd0",
+    "README_zh.md": "b3eac1a2f413cfa079a5aa4d74b4dfd6ecda58fd75461a2d013a0fd02a3f24b1",
+    "data/papers.json": "fa1b593478a52ee91b47aa4a61a03648af5136045136fa3af152c6d1def0e0c6",
+    "papers.bib": "c597a2d1546259baa8881fa6826d1fdee65e77080508d1e4ad526ec8f166f088",
+    "scripts/generate_catalog.py": "57aad6922c1df1606fc76a589244eec05247161401da9f3d1237eb28a62c90e7",
+    "data/literature_reviews/2026-10-18-current-status.md": "aad8be9ad2dfe0f6783bacdf98a28c4056c943afbebd9fa363c02add13966029"
+  },
+  "duplicates": [
+    {
+      "title": "GaNsZO",
+      "url": "https://arxiv.org/abs/2612.07143",
+      "decision": "already_cataloged"
+    },
+    {
+      "title": "Learning a Zeroth-Order Optimizer for Fine-Tuning LLMs",
+      "url": "https://proceedings.mlr.press/v306/zhang26da.html",
+      "decision": "already_cataloged"
+    },
+    {
+      "title": "ZOMoE",
+      "url": "https://arxiv.org/abs/2612.03361",
+      "decision": "already_cataloged"
+    },
+    {
+      "title": "Trust the Direction, Search the Step",
+      "url": "https://arxiv.org/abs/2610.02190",
+      "decision": "already_cataloged"
+    }
+  ],
+  "excluded_or_record_only": [
+    {
+      "title": "Visually Guided Decoding: Gradient-Free Hard Prompt Inversion with Language Models",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/cd61329e2c14b93a89d617c914140f64-Abstract-Conference.html",
+      "reason": "提示词反演核心，且旧文抓取非首发"
+    },
+    {
+      "title": "Weight Space Labs",
+      "url": "https://weightspacelabs.ai/",
+      "reason": "机构介绍与旧研究列表，非确认的新增论文"
+    },
+    {
+      "title": "How Weight-Space Programming Works",
+      "url": "https://www.datacamp.com/tutorial/how-weight-space-programming-works",
+      "reason": "教程，非新增原始研究"
+    }
+  ],
+  "coverage": {
+    "queries": [
+      "zeroth-order LLM after:2026-12-04 before:2026-12-12",
+      "evolution strategies language after:2026-12-04 before:2026-12-12",
+      "weight-space programming after:2026-12-04 before:2026-12-12",
+      "gradient-free language after:2026-12-04 before:2026-12-12",
+      "site:openreview.net evolution strategies after:2026-12-04",
+      "exact candidate titles on arXiv and conference proceedings"
+    ],
+    "limitations": "Search-index coverage is limited; no verified new OpenReview submission or new direct LLM ES/ZO optimizer in the weekly window. Original arXiv abstracts and WSP HTML method restrictions verified, not an exhaustive full-text review. Historical Dominant-Layer ZO is not a weekly first release."
+  },
+  "scope": "Agentic ESOpt explicit exception retained; prompt/skill exclusions remain. New WSP entries construct persistent neural parameters, not external artifacts alone."
+}
