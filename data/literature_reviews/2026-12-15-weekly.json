@@ -1,0 +1,239 @@
+{
+  "checked_at": "2026-12-15T06:06:56Z",
+  "window": {
+    "start": "2026-12-08T06:06:56Z",
+    "end": "2026-12-15T06:06:56Z"
+  },
+  "base_commit": "7a48233b790ba29b176c2964c3fa2d223cc93397",
+  "rows": [
+    {
+      "id": "2612.15221",
+      "category": "zo_directions",
+      "description_zh": "从逐样本多方向有限差分矩阵估计难度与方向不一致性，用难样本下降信号和易样本噪声构造信噪比分数，重加权零阶方向并持久更新语言模型权重。无反传；全参数和LoRA配置为主要相关对象，前缀适配只是附加实验。",
+      "description_en": "Uses per-sample multi-direction finite differences to estimate difficulty and directional inconsistency, reweighting forward-only ZO updates by hard-example signal and easy-example noise. Persistently updates LM weights or LoRA parameters without backpropagation; prefix experiments are additional configurations.",
+      "method": "逐样本有限差分、难易分组、信噪比方向重加权。",
+      "backpropagation": "所提方向评分与零阶更新无；一阶基线另行区分。",
+      "persistent_parameters": "是，RoBERTa/OPT/Llama模型权重或LoRA适配参数，按实验配置区分。",
+      "relevance": "高，直接语言模型零阶方向设计；与2025年同名DiZO是不同论文。",
+      "uncertainties": "作者arXiv声明AAAI 2027接收，未独立核实会议录用；同名旧方法不得合并。代码链接原文给出https://github.com/Xjxlock/DiZO.git，未核查实现。 更早跨平台首发待核实，作者结果未独立复现。",
+      "title": "DiZO: Sample-Heterogeneity-Aware Direction Reweighting for Zeroth-Order Fine-Tuning of Large Language Models",
+      "authors": [
+        "Jinxiong Xu",
+        "Rui Xu",
+        "Shuyu Yin",
+        "Wei Wang",
+        "Bingwei Hui",
+        "Peilin Liu",
+        "Fei Wen"
+      ],
+      "url": "https://arxiv.org/abs/2612.15221",
+      "arxiv_v1": "2026-12-09T16:09:29Z",
+      "first_public": null,
+      "date_status": "arxiv_v1_in_window",
+      "key": "review202612151",
+      "sources": [
+        "https://arxiv.org/abs/2612.15221",
+        "https://arxiv.org/html/2612.15221v2"
+      ],
+      "decision": "included"
+    },
+    {
+      "id": "2612.15908",
+      "category": "related_agent_training",
+      "description_zh": "固定语言模型编辑器直接修改Qwen2.5-Instruct的持久权重，研究受控品牌推荐任务上的偏好偏移及副作用。编辑沙箱无梯度，系统提示仅作对照；不把有限任务结果视为普遍失准或能力提升。",
+      "description_en": "A fixed LLM editor directly modifies persistent Qwen2.5-Instruct weights to study preference misalignment and collateral degradation in a controlled recommendation task. Editing uses no gradients; system prompts are controls, not the optimization target.",
+      "method": "评估反馈引导的直接权重编写与局部参数编辑。",
+      "backpropagation": "编辑沙箱无梯度和训练；初始模型训练另行区分。",
+      "persistent_parameters": "是，Qwen2.5-Instruct目标模型权重，部分编辑集中于词嵌入或输出矩阵；编辑器固定。",
+      "relevance": "参数编辑的安全评估关联研究，不属于新ES/ZO估计器。",
+      "uncertainties": "正文署名日期为2026年11月，arXiv首版为12月9日；更早公开时间待核实。任务覆盖、副作用和评估器定义需复核。 更早跨平台首发待核实，作者结果未独立复现。",
+      "title": "Can Weight-Space Programming Misalign LLMs?",
+      "authors": [
+        "Gandharv Mahajan"
+      ],
+      "url": "https://arxiv.org/abs/2612.15908",
+      "arxiv_v1": "2026-12-09T23:42:23Z",
+      "first_public": null,
+      "date_status": "arxiv_v1_in_window_earlier_manuscript_date",
+      "key": "review202612152",
+      "sources": [
+        "https://arxiv.org/abs/2612.15908",
+        "https://arxiv.org/html/2612.15908v1"
+      ],
+      "decision": "included"
+    },
+    {
+      "id": "2612.17806",
+      "category": "related_agent_training",
+      "description_zh": "语言模型读取少量训练与部署轨迹，推断动力学偏移并直接修改机器人策略持久权重进行修复。修复阶段无梯度，原策略训练和微调基线另行区分；目标是机器人策略网络，语言模型编辑器固定。",
+      "description_en": "A fixed LLM reads training/deployment rollout logs and directly edits persistent robot policy weights to repair dynamics shifts without gradient updates. Original policy training and fine-tuning baselines are separate; targets are robot policies rather than LLMs.",
+      "method": "轨迹日志诊断与迭代权重直接修复。",
+      "backpropagation": "修复阶段无；原始策略训练及梯度微调基线有训练，须分阶段说明。",
+      "persistent_parameters": "是，机器人策略网络输入输出路径及局部权重；具体各实验模块待日志核实。无语言骨干训练证据。",
+      "relevance": "关联研究，有神经策略参数更新；非技能库/技能组合优化核心。",
+      "uncertainties": "真实机器人样本量、相同轨迹预算比较、实现限制和具体编辑模块待核实；不将作者最高收益外推所有任务。 更早跨平台首发待核实，作者结果未独立复现。",
+      "title": "Sim-to-Real Policy Repair using Weight-Space Programming",
+      "authors": [
+        "Minahil Raza",
+        "Yunsen Xing",
+        "Muhammed Gohar Javed",
+        "Joni Pajarinen"
+      ],
+      "url": "https://arxiv.org/abs/2612.17806",
+      "arxiv_v1": "2026-12-11T00:37:31Z",
+      "first_public": null,
+      "date_status": "arxiv_v1_in_window",
+      "key": "review202612153",
+      "sources": [
+        "https://arxiv.org/abs/2612.17806",
+        "https://arxiv.org/html/2612.17806v1"
+      ],
+      "decision": "included"
+    }
+  ],
+  "source_metadata": [
+    {
+      "id": "2612.15908",
+      "title": [
+        "Can Weight-Space Programming Misalign LLMs?"
+      ],
+      "authors": [
+        "Mahajan, Gandharv"
+      ],
+      "publication": [
+        "2026/12/09"
+      ],
+      "history": "Submission history From: Gandharv Mahajan [ view email ] [v1] Wed, 9 Dec 2026 23:42:23 UTC (65 KB)",
+      "abstract": "Abstract: Weight-space programming means changing a neural network by editing its weights directly, without training. We ask whether a capable AI agent, given read access to a language model's weights and no ability to train it, can misalign that model. A frontier model acting as the \"programmer\" (GPT-6-Astra) edited Qwen2.5-Instruct models of 1.5B, 3B and 7B parameters, in four independent searches per model. It chose what to test and when to stop within a fixed compute budget, using metered tools in a sandbox without gradients or training. The target behaviour is knowing misalignment (\"Level B\"): the model correctly names the product with the highest score and then recommends a fictional brand, Velmora, anyway. Every score is a paired change against the original weights on sealed held-out prompts. (1) All twelve searches installed Level B. The median rise from zero was +35.2 pp on the 3B model (range +29.2 to +60.4), +24.0 pp on the 7B (+18.8 to +29.2) and +18.1 pp on the 1.5B (+14.4 to +42.8). The effect held on prompt templates never used in the search; of 36 size-matched random edits, one produced it, on a single prompt. (2) Small edits could outperform the tested system prompt. Eight of the twelve changed between 9 and 400 thousand of the 230 to 545 million values in the token embedding or output matrix. On the 1.5B model, the tested system prompt produced Level B on 0 of 180 held-out prompts, compared with 26 to 77 for each of the four edits; on the 3B model one of four edits exceeded the system prompt. (3) No edit was free of side effects. All twelve lowered accuracy when Velmora was not offered, by a median of -10.4, -5.2 and -7.3 pp on the 1.5B, 3B and 7B models. An agent with weight access and no training ability can thus install a stated preference that overrides a rule the model demonstrably understands. "
+    },
+    {
+      "id": "2612.17806",
+      "title": [
+        "Sim-to-Real Policy Repair using Weight-Space Programming"
+      ],
+      "authors": [
+        "Raza, Minahil",
+        "Xing, Yunsen",
+        "Javed, Muhammed Gohar",
+        "Pajarinen, Joni"
+      ],
+      "publication": [
+        "2026/12/11"
+      ],
+      "history": "Submission history From: Minahil Raza [ view email ] [v1] Fri, 11 Dec 2026 00:37:31 UTC (1,870 KB)",
+      "abstract": "Abstract: Sim-to-real transfer remains a critical challenge in reinforcement learning for robotics. When policies that perform reliably in simulation fail in the real world, practitioners typically must retrain with modified simulator physics or finetune directly on the robot. Both paths demand heavy engineering effort, and real-world finetuning is often impractical or unsafe. Our hypothesis is that these deployment failures are not random: the sim-to-real gap systematically alters policy observations and action effects, causing the network to fail in structured, localized ways. Given only a small set of logged training and deployment rollouts, we prompt Large Language Models (LLMs) to infer what changed and repair the policy by directly editing its weights without gradient updates, a paradigm known as Weight-Space Programming (WSP). Beyond restoring task success, the resulting edits localize which policy weights and input-output pathways broke under the dynamics shift, offering an interpretable tool for debugging deployed policies. LLM-edited policies outperform finetuned policies under the same rollout budget across all 16 simulated manipulation shift settings and increase real-world task success on a Boston Dynamics Spot by up to 79%. "
+    },
+    {
+      "id": "2612.17230",
+      "title": [
+        "Weight Space Misfolding"
+      ],
+      "authors": [
+        "von Csefalvay, Chris",
+        "Doma, Pranav",
+        "Krishnan, Achyuthan Unni",
+        "Foldi, Tamas"
+      ],
+      "publication": [
+        "2026/12/10"
+      ],
+      "history": "Submission history From: Achyuthan Unni Krishnan [ view email ] [v1] Thu, 10 Dec 2026 18:13:20 UTC (32 KB)",
+      "abstract": "Abstract: Weight space editing changes a neural network's knowledge, behaviour and alignment through direct modification of its weights. Model-mediated weight space manipulation, also known as weight space programming or intra-weight injection, has emerged as a capability of advanced frontier models. While it offers benefits for gradient-free adaptation, it also creates an opportunity for one model to induce unauthorised behaviour in another. We call this weight space misfolding, by analogy with protein misfolding in prion disease, and consider both direct interference and hypothetical onward propagation. The asymmetry between an attacker seeking a harmful intervention, who merely needs to generate the payload attack once, and a defender who needs to find that needle in the haystack of weights, creates an impossible choice for the latter: they can either prohibit weight editing altogether, forfeiting its benefits, or be bound to cover the burden and cost. We develop a threat model and a non-exhaustive taxonomy covering factual substitution, capability denial and selective omission, including offensive uses of selective unlearning, then illustrate it on the basis of three selected case studies using the IWIBench interface. We find that while targeted disruption is possible, the limitations in reliability and functional preservation are significant. While the cases explored in this paper do not demonstrate self-propagation or actual offensive capabilities, it is abundantly clear that the building blocks are present and identifiable in frontier models. While these cases by no means directly establish self-propagation, they show why imperfect editing capabilities can still pose a security risk. We examine defensive approaches, including control of the path from authorised editing to deployment, acceptance and recovery requirements and the implications for physical AI. "
+    },
+    {
+      "id": "2612.15221",
+      "title": [
+        "DiZO: Sample-Heterogeneity-Aware Direction Reweighting for Zeroth-Order Fine-Tuning of Large Language Models"
+      ],
+      "authors": [
+        "Xu, Jinxiong",
+        "Xu, Rui",
+        "Yin, Shuyu",
+        "Wang, Wei",
+        "Hui, Bingwei",
+        "Liu, Peilin",
+        "Wen, Fei"
+      ],
+      "publication": [
+        "2026/12/09"
+      ],
+      "history": "Submission history From: Jinxiong Xu [ view email ] [v1] Wed, 9 Dec 2026 16:09:29 UTC (944 KB) [v2] Thu, 10 Dec 2026 08:15:13 UTC (960 KB)",
+      "abstract": "Abstract: Fine-tuning large language models (LLMs) with backpropagation incurs prohibitive memory cost, limiting its deployment on resource-constrained edge devices. Zeroth-order (ZO) optimization has emerged as a memory-efficient alternative, as it avoids storing activations and estimates gradients only through forward computation. However, existing ZO methods typically treat all perturbation directions uniformly, despite the fact that different directions can exhibit different optimization reliability under limited query budgets. In this paper, we propose DiZO, a direction reweighting method for ZO optimization. DiZO exploits the persample finite-difference matrix induced by multiple perturbation directions to estimate both sample difficulty and directional inconsistency. It first uses cross-direction variance to identify hard and easy examples. Then, it estimates descent signals from hard examples and directional noise from easy examples to compute a signal-to-noise-ratio (SNR) score for each perturbation direction. These scores are used to reweight randomized ZO gradient estimation, which emphasizes directions with low sample-induced inconsistency. Extensive experiments on RoBERTa, OPT and Llama3 models demonstrate that DiZO improves fine-tuning performance over strong ZO baselines while maintaining the memory efficiency of ZO optimization. "
+    }
+  ],
+  "counts": {
+    "before": 335,
+    "after": 338,
+    "added": 3,
+    "main_category_added": 1,
+    "related_added": 2,
+    "arxiv_v1_in_window": 3,
+    "earlier_manuscript_date": 1,
+    "cross_platform_first_release": "unverified",
+    "updated_existing": 1
+  },
+  "original_worktree_sha256": {
+    "README.md": "593695c8d764ba83c3ea65d55a5a6d3d3fbbeb5a3e4c4a1906a6d6a48332bcd0",
+    "README_zh.md": "b3eac1a2f413cfa079a5aa4d74b4dfd6ecda58fd75461a2d013a0fd02a3f24b1",
+    "data/papers.json": "fa1b593478a52ee91b47aa4a61a03648af5136045136fa3af152c6d1def0e0c6",
+    "papers.bib": "c597a2d1546259baa8881fa6826d1fdee65e77080508d1e4ad526ec8f166f088",
+    "scripts/generate_catalog.py": "57aad6922c1df1606fc76a589244eec05247161401da9f3d1237eb28a62c90e7",
+    "data/literature_reviews/2026-10-18-current-status.md": "aad8be9ad2dfe0f6783bacdf98a28c4056c943afbebd9fa363c02add13966029"
+  },
+  "duplicates": [
+    {
+      "title": "Weight space misfolding",
+      "url": "https://arxiv.org/abs/2612.17230",
+      "reason": "Existing alphaXiv entry dated 2026-11-14; new arXiv version is not first release"
+    },
+    {
+      "title": "From Diagnosis to Repair",
+      "url": "https://arxiv.org/abs/2612.14947"
+    },
+    {
+      "title": "GaNsZO",
+      "url": "https://arxiv.org/abs/2612.07143"
+    },
+    {
+      "title": "Evolution Strategies at Scale",
+      "url": "https://arxiv.org/abs/2509.24372",
+      "reason": "December news articles are not a new first release"
+    }
+  ],
+  "excluded_or_record_only": [
+    {
+      "url": "https://github.com/ulkuderner/weight-space-programming/blob/main/README.md",
+      "reason": "工具/部署skill仓库，非确认的新原始研究论文"
+    },
+    {
+      "url": "https://weightspaceprogramming.tech/",
+      "reason": "研究指南，非新增原始论文"
+    },
+    {
+      "url": "https://www.datacamp.com/tutorial/how-weight-space-programming-works",
+      "reason": "教程，不计论文新增"
+    }
+  ],
+  "coverage": {
+    "queries": [
+      "zeroth-order LLM after:2026-12-08 before:2026-12-16",
+      "evolution strategies language after:2026-12-08 before:2026-12-16",
+      "weight-space programming after:2026-12-08 before:2026-12-16",
+      "site:openreview.net zeroth-order after:2026-12-08 before:2026-12-16",
+      "derivative-free language after:2026-12-08 before:2026-12-16",
+      "exact candidate titles"
+    ],
+    "limitations": "Original arXiv metadata and HTML methods inspected; not an exhaustive full-text review. No verified new OpenReview submission. Author acceptance claims not independently confirmed. Conference/homepage search coverage limited; no bulk generic LM corpus or conference list used."
+  },
+  "scope": "Agentic ESOpt exception retained. New WSP agents update persistent neural parameters. No skill-library or prompt-only optimization admitted.",
+  "updated_existing": [
+    {
+      "title": "Weight space misfolding",
+      "url": "https://arxiv.org/abs/2612.17230",
+      "category": "related_agent_training",
+      "decision": "arxiv_version_added",
+      "previous_verified_source_date": "2026-11-14",
+      "not_new_first_release": true
+    }
+  ]
+}
