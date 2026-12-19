@@ -474,6 +474,11 @@ ES 和双点 ZO 都可以看作平滑目标函数的估计方法，但现有大�
 | 2026-12 | **BioWSP: LLM Agents are Strong Weight-space Programmers for Diverse Biomedical ML Tasks** | BioWSP由固定语言模型从任务说明直接编写生物医学预测网络全部权重，不查看个体训练样本，允许有限聚合开发反馈。构造禁用梯度和回归拟合，产物为持久神经预测器；语言模型本身不更新。 | [论文](https://arxiv.org/abs/2612.10537) / arXiv初版 2026-12-07T07:48:45Z / 本周arXiv初版，更早首发待核实 / 代码与录用待核实 |
 | 2026-12 | **Can Weight-Space Programming Misalign LLMs?** | 固定语言模型编辑器直接修改Qwen2.5-Instruct的持久权重，研究受控品牌推荐任务上的偏好偏移及副作用。编辑沙箱无梯度，系统提示仅作对照；不把有限任务结果视为普遍失准或能力提升。 | [论文](https://arxiv.org/abs/2612.15908) / arXiv初版 2026-12-09T23:42:23Z / 本周arXiv初版，更早首发待核实 / 代码与录用待核实 |
 | 2026-12 | **Sim-to-Real Policy Repair using Weight-Space Programming** | 语言模型读取少量训练与部署轨迹，推断动力学偏移并直接修改机器人策略持久权重进行修复。修复阶段无梯度，原策略训练和微调基线另行区分；目标是机器人策略网络，语言模型编辑器固定。 | [论文](https://arxiv.org/abs/2612.17806) / arXiv初版 2026-12-11T00:37:31Z / 本周arXiv初版，更早首发待核实 / 代码与录用待核实 |
+| 2026-12 | **WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming** | WISP由固定视觉语言模型从零设计并编写小型神经策略权重，根据回合间图像与传感轨迹修订，部署策略利用关节和触觉反馈控制灵巧手。策略构造无梯度；视觉语言模型自身不更新。 | [论文](https://arxiv.org/abs/2612.29333) / arXiv初版 2026-12-17T18:31:24Z / 本周arXiv初版，更早首发待核实 / 代码与录用待核实 |
+| 2026-12 | **Tool Use and Reasoning are Key to Weight Space Programming with Open-Weight LLMs** | 比较14个开放权重语言模型在网络理解、修复和权重编写任务上的表现，分析工具调用与推理预算作用。修复和编写任务确实改动神经参数，理解任务不更新参数；skill指一般能力。 | [论文](https://arxiv.org/abs/2612.27474) / arXiv初版 2026-12-16T19:57:19Z / 本周arXiv初版，更早首发待核实 / 代码与录用待核实 |
+| 2026-12 | **Beyond Training in Human Activity Recognition: Weight-Space Programming with LLMs** | 语言模型为固定零初始化一维卷积网络直接编写权重与偏置，评估先验知识、聚合反馈和少量标签对可穿戴活动识别的影响。作者报告传统监督训练仍更好；高推理开销和能耗为估算，未独立验证。 | [论文](https://arxiv.org/abs/2612.29121) / arXiv初版 2026-12-17T16:48:43Z / 本周arXiv初版，更早首发待核实 / 代码与录用待核实 |
+| 2026-12 | **Weight-Space Programming Needs a Standard Library** | wsp_toolkit为神经权重编辑提供静态代数、诊断、剪枝和补丁验证原语，在禁止前向调用的WeightBench协议下评估工具辅助修复。编辑任务产生持久权重补丁；静态检查任务可能不更新参数。 | [论文](https://arxiv.org/abs/2612.22773) / arXiv初版 2026-12-14T17:43:06Z / 本周arXiv初版，更早首发待核实 / 代码与录用待核实 |
+| 2026-12 | **Knowledge or Memorisation? Weight-Space Programming on Post-Cutoff Tabular Data** | 在作者称晚于模型训练截止日采集的表格数据上比较具名与匿名任务，测试语言模型手写小网络权重中的领域知识贡献。对照含直接预测、规则和回归，不能将其训练流程归为WSP；多重检验后证据强度降低。 | [论文](https://arxiv.org/abs/2612.26234) / arXiv初版 2026-12-16T09:42:06Z / 本周arXiv初版，更早首发待核实 / 代码与录用待核实 |
 
 ### 机制待核实的边界研究
 

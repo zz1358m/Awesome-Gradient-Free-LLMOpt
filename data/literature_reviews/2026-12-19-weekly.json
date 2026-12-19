@@ -1,0 +1,287 @@
+{
+  "checked_at": "2026-12-19T06:10:42Z",
+  "window": {
+    "start": "2026-12-12T06:10:42Z",
+    "end": "2026-12-19T06:10:42Z"
+  },
+  "base_commit": "396a07387d53bbfcc67970993f41f03d0cff493b",
+  "rows": [
+    {
+      "id": "2612.29333",
+      "description_zh": "WISP由固定视觉语言模型从零设计并编写小型神经策略权重，根据回合间图像与传感轨迹修订，部署策略利用关节和触觉反馈控制灵巧手。策略构造无梯度；视觉语言模型自身不更新。",
+      "description_en": "WISP uses a fixed VLM to design and write persistent neural policy weights from scratch, revising them between rollouts from images and sensor traces without gradients. The policy controls a dexterous hand; VLM parameters stay fixed.",
+      "method": "视觉与传感轨迹推理引导的神经策略权重直接合成。",
+      "persistent_parameters": "是，小型动作策略网络权重；VLM固定，不是语言骨干适配。",
+      "uncertainties": "实机回合预算、成功率统计与PPO比较公平性待复核；研究对象为单策略参数合成，非技能库生成或组合。 更早跨平台首发待核实，作者结果未独立复现。",
+      "category": "related_agent_training",
+      "backpropagation": "所提权重构造/编辑无梯度；目标预训练、编辑器训练与梯度基线另行区分。",
+      "relevance": "神经参数直接构造或编辑的关联研究；不计作新增LLM自身参数ES/ZO训练算法。",
+      "title": "WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming",
+      "authors": [
+        "Ziqian Wang",
+        "Haoyang Wu",
+        "Fan Yang",
+        "Dmitry Berenson"
+      ],
+      "url": "https://arxiv.org/abs/2612.29333",
+      "arxiv_v1": "2026-12-17T18:31:24Z",
+      "first_public": null,
+      "date_status": "arxiv_v1_in_window",
+      "key": "review202612191",
+      "sources": [
+        "https://arxiv.org/abs/2612.29333",
+        "https://arxiv.org/html/2612.29333v1"
+      ],
+      "decision": "included"
+    },
+    {
+      "id": "2612.27474",
+      "description_zh": "比较14个开放权重语言模型在网络理解、修复和权重编写任务上的表现，分析工具调用与推理预算作用。修复和编写任务确实改动神经参数，理解任务不更新参数；skill指一般能力。",
+      "description_en": "Evaluates 14 open-weight LLMs on neural-network understanding, repair and weight-writing tasks, studying tools and reasoning budgets. Repair/writing tracks update persistent neural parameters; understanding tracks do not. Skill denotes capability, not a skill library.",
+      "method": "工具辅助的权重读写与修复能力评测。",
+      "persistent_parameters": "修复和编写轨道更新目标网络权重；理解轨道无。目标模型和张量依任务区分，编辑器固定。",
+      "uncertainties": "各任务反传限制、目标网络类型、工具与推理预算的公平性待正文与实现核查。 更早跨平台首发待核实，作者结果未独立复现。",
+      "category": "related_agent_training",
+      "backpropagation": "摘要确认直接权重修复与编写；各工具是否完全禁用反传待核实，不标为纯零阶主线。",
+      "relevance": "神经参数直接构造或编辑的关联研究；不计作新增LLM自身参数ES/ZO训练算法。",
+      "title": "Tool Use and Reasoning are Key to Weight Space Programming with Open-Weight LLMs",
+      "authors": [
+        "Martin Krüger",
+        "David Exler",
+        "Markus Reischl",
+        "Mark Schutera"
+      ],
+      "url": "https://arxiv.org/abs/2612.27474",
+      "arxiv_v1": "2026-12-16T19:57:19Z",
+      "first_public": null,
+      "date_status": "arxiv_v1_in_window",
+      "key": "review202612192",
+      "sources": [
+        "https://arxiv.org/abs/2612.27474",
+        "https://arxiv.org/html/2612.27474v1"
+      ],
+      "decision": "included"
+    },
+    {
+      "id": "2612.29121",
+      "description_zh": "语言模型为固定零初始化一维卷积网络直接编写权重与偏置，评估先验知识、聚合反馈和少量标签对可穿戴活动识别的影响。作者报告传统监督训练仍更好；高推理开销和能耗为估算，未独立验证。",
+      "description_en": "LLMs directly assign persistent weights and biases of a fixed zero-initialized 1D CNN for wearable activity recognition, using progressively richer evidence. Authors report supervised training remains stronger; inference cost and estimated energy require independent verification.",
+      "method": "一维卷积网络权重编写、聚合反馈修订。",
+      "persistent_parameters": "是，活动识别一维CNN的权重与偏置；编辑器语言模型固定。",
+      "uncertainties": "能耗估算前提、词元成本口径、训练对照和逐阶段反馈预算待复核。 更早跨平台首发待核实，作者结果未独立复现。",
+      "category": "related_agent_training",
+      "backpropagation": "所提权重构造/编辑无梯度；目标预训练、编辑器训练与梯度基线另行区分。",
+      "relevance": "神经参数直接构造或编辑的关联研究；不计作新增LLM自身参数ES/ZO训练算法。",
+      "title": "Beyond Training in Human Activity Recognition: Weight-Space Programming with LLMs",
+      "authors": [
+        "Lorenzo Calisti",
+        "Leonardo Bigelli",
+        "Emanuele Lattanzi"
+      ],
+      "url": "https://arxiv.org/abs/2612.29121",
+      "arxiv_v1": "2026-12-17T16:48:43Z",
+      "first_public": null,
+      "date_status": "arxiv_v1_in_window",
+      "key": "review202612193",
+      "sources": [
+        "https://arxiv.org/abs/2612.29121",
+        "https://arxiv.org/html/2612.29121v1"
+      ],
+      "decision": "included"
+    },
+    {
+      "id": "2612.22773",
+      "description_zh": "wsp_toolkit为神经权重编辑提供静态代数、诊断、剪枝和补丁验证原语，在禁止前向调用的WeightBench协议下评估工具辅助修复。编辑任务产生持久权重补丁；静态检查任务可能不更新参数。",
+      "description_en": "Provides static-algebra, diagnostic, pruning and patch-verification primitives for neural weight editing under forward-pass-free WeightBench protocols. Editing tasks install persistent weight patches; inspection-only tasks need not update parameters.",
+      "method": "静态代数辅助权重修改与补丁验证。",
+      "persistent_parameters": "编辑任务更新目标神经模型权重，分析/验证任务可能无更新；逐任务模块待核实。",
+      "uncertainties": "原语是神经权重运算库，不按技能库排除；全文与工具路径已初查，全部任务模型、无反传限制及隔离审计仍待复核。 更早跨平台首发待核实，作者结果未独立复现。",
+      "category": "related_agent_training",
+      "backpropagation": "所提权重构造/编辑无梯度；目标预训练、编辑器训练与梯度基线另行区分。",
+      "relevance": "神经参数直接构造或编辑的关联研究；不计作新增LLM自身参数ES/ZO训练算法。",
+      "title": "Weight-Space Programming Needs a Standard Library",
+      "authors": [
+        "Chandrahas Aroori",
+        "Kirah Sapong"
+      ],
+      "url": "https://arxiv.org/abs/2612.22773",
+      "arxiv_v1": "2026-12-14T17:43:06Z",
+      "first_public": null,
+      "date_status": "arxiv_v1_in_window",
+      "key": "review202612194",
+      "sources": [
+        "https://arxiv.org/abs/2612.22773",
+        "https://arxiv.org/html/2612.22773v1"
+      ],
+      "decision": "included"
+    },
+    {
+      "id": "2612.26234",
+      "description_zh": "在作者称晚于模型训练截止日采集的表格数据上比较具名与匿名任务，测试语言模型手写小网络权重中的领域知识贡献。对照含直接预测、规则和回归，不能将其训练流程归为WSP；多重检验后证据强度降低。",
+      "description_en": "Tests LLM-written small neural weights on reportedly post-cutoff tabular data, comparing named and anonymized tasks. Direct prediction, rules and fitted regressions are separate comparators; multiplicity correction weakens the statistical evidence.",
+      "method": "小网络权重直接编写与具名/匿名数据控制实验。",
+      "persistent_parameters": "是，WSP小型神经网络权重；直接LLM预测对照不更新，回归对照另行拟合。",
+      "uncertainties": "数据收集时间与模型真实训练截止日、数据污染排除、多重检验、简单对照的成本公平性待核实；作者称不可记忆不能视为已独立证明。 更早跨平台首发待核实，作者结果未独立复现。",
+      "category": "related_agent_training",
+      "backpropagation": "所提权重构造/编辑无梯度；目标预训练、编辑器训练与梯度基线另行区分。",
+      "relevance": "神经参数直接构造或编辑的关联研究；不计作新增LLM自身参数ES/ZO训练算法。",
+      "title": "Knowledge or Memorisation? Weight-Space Programming on Post-Cutoff Tabular Data",
+      "authors": [
+        "Luis Sobrecueva Menendez"
+      ],
+      "url": "https://arxiv.org/abs/2612.26234",
+      "arxiv_v1": "2026-12-16T09:42:06Z",
+      "first_public": null,
+      "date_status": "arxiv_v1_in_window",
+      "key": "review202612195",
+      "sources": [
+        "https://arxiv.org/abs/2612.26234",
+        "https://arxiv.org/html/2612.26234v1"
+      ],
+      "decision": "included"
+    }
+  ],
+  "source_metadata": [
+    {
+      "id": "2612.29333",
+      "title": [
+        "WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming"
+      ],
+      "authors": [
+        "Wang, Ziqian",
+        "Wu, Haoyang",
+        "Yang, Fan",
+        "Berenson, Dmitry"
+      ],
+      "publication": [
+        "2026/12/17"
+      ],
+      "history": "Submission history From: Fan Yang [ view email ] [v1] Thu, 17 Dec 2026 18:31:24 UTC (759 KB)",
+      "abstract": "Abstract: Can a vision-language model (VLM) use its knowledge of a task to control a dexterous hand without being queried at every control step? We introduce WISP (Weight-space Iterative Synthesis of Policies), in which a VLM designs a small neural network and writes its weights from scratch. During each rollout, the network controls the hand using joint and tactile feedback. Between rollouts, the VLM reviews camera images and sensor traces to revise the policy without gradients, demonstrations, rewards, or success labels. In simulation, WISP used at most 32 rollouts per task and achieved success rates within 2.5 percentage points of those of proximal policy optimization on all three tasks, which required tens of thousands of rollouts. On real hardware, WISP developed policies for six tasks in 2--13 rollouts (3.3--20 minutes) per task, with three policies succeeding in all 30 evaluation runs. "
+    },
+    {
+      "id": "2612.27474",
+      "title": [
+        "Tool Use and Reasoning are Key to Weight Space Programming with Open-Weight LLMs"
+      ],
+      "authors": [
+        "Krüger, Martin",
+        "Exler, David",
+        "Reischl, Markus",
+        "Schutera, Mark"
+      ],
+      "publication": [
+        "2026/12/16"
+      ],
+      "history": "Submission history From: David Exler [ view email ] [v1] Wed, 16 Dec 2026 19:57:19 UTC (321 KB)",
+      "abstract": "Abstract: Recent research has added another skill to the list of Large Language Model (LLM) capabilities: Weight-space programming (WSP). WSP describes the act of an LLM directly reading, editing, and writing the weights of neural networks. This new paradigm opens new options in the field of deep learning. While frontier models have demonstrated WSP capabilities across multiple applications, a broad assessment of open-weight models on WSP is still missing. Our experiments entail network understanding, repairing, and writing tasks and cover 14 open-weight models with sizes between 30B and 550B parameters. We find no model that performs well across all evaluated WSP tasks. Besides some models that stand out for individual tasks, we find two key points that are essential to WSP capabilities in Large Language Model (LLM): 1. Offloading parts of the evaluation process to external tools substantially improves performance. 2. Large Language Model (LLM) finetuned for reasoning can achieve strong results, especially given a large token budget, often by performing extensive intermediate calculations. "
+    },
+    {
+      "id": "2612.29121",
+      "title": [
+        "Beyond Training in Human Activity Recognition: Weight-Space Programming with LLMs"
+      ],
+      "authors": [
+        "Calisti, Lorenzo",
+        "Bigelli, Leonardo",
+        "Lattanzi, Emanuele"
+      ],
+      "publication": [
+        "2026/12/17"
+      ],
+      "history": "Submission history From: Emanuele Lattanzi PhD. [ view email ] [v1] Thu, 17 Dec 2026 16:48:43 UTC (153 KB)",
+      "abstract": "Abstract: Weight-Space Programming (WSP) is a recent development in which general-purpose Large Language Models (LLMs) directly write the parameters of neural networks instead of learning them through gradient-based optimization. This work presents an empirical investigation of WSP for wearable Human Activity Recognition (HAR). Three Claude models (Haiku, Sonnet and Opus) are instructed to assign the weights and biases of a fixed, zero-initialized one-dimensional convolutional neural network on four public datasets, following a progressive protocol in which the available information increases from domain knowledge alone to aggregate evaluation feedback and, finally, to a few labeled windows per class. Opus achieves an average accuracy of 41.5% when relying solely on prior knowledge. This figure rises to 66.1% with feedback and to 79%-81% on three of the four datasets at the end of the protocol. Nevertheless, conventional supervised training outperforms WSP on all datasets, even when only 10 percent of the training data is used. Furthermore, the execution of each WSP experiment necessitates 39-62 minutes and 17.7-24.3 million tokens, corresponding to an estimated 3.3-50 kWh, in comparison to approximately 6 Wh for gradient-based training. These results indicate that WSP shifts the cost of network construction from numerical optimisation to LLM inference, raising concerns about its practical convenience for building classifiers from scratch. "
+    },
+    {
+      "id": "2612.22773",
+      "title": [
+        "Weight-Space Programming Needs a Standard Library"
+      ],
+      "authors": [
+        "Aroori, Chandrahas",
+        "Sapong, Kirah"
+      ],
+      "publication": [
+        "2026/12/14"
+      ],
+      "history": "Submission history From: Chandrahas Aroori [ view email ] [v1] Mon, 14 Dec 2026 17:43:06 UTC (283 KB)",
+      "abstract": "Abstract: Autonomous coding agents fail at forward-pass-free Weight-Space Programming because modification requires edits on unobserved activations. We build wsp_toolkit, an open-source toolkit that provides primitives across five static-algebra families (contrast profiling, static weight forensics, surgical steering, hardware compilation, and preflight patch verification) for coding agents to consume via MCP, CLI, and Python SDK. Across 222 verified runs on 20 unmodified WeightBench tasks with Claude Haiku 5.5, Claude Sonnet 5.5, and gpt-6-astra, wsp_toolkit lifts Sonnet on Reasoning-Loop Repair (Variant 3) from 0.110 raw to 0.542, moves Haiku on Dead-Neuron Pruning from 0/3 timeouts to 3/3 solves (15x faster than hints), reaches zero-variance Outlier Migration at 13-15x lower cost than raw Sonnet, and transfers to gpt-6-astra; no run that called the primitives triggered a forward-chain quarantine. "
+    },
+    {
+      "id": "2612.26234",
+      "title": [
+        "Knowledge or Memorisation? Weight-Space Programming on Post-Cutoff Tabular Data"
+      ],
+      "authors": [
+        "Menendez, Luis Sobrecueva"
+      ],
+      "publication": [
+        "2026/12/16"
+      ],
+      "history": "Submission history From: Luis Sobrecueva [ view email ] [v1] Wed, 16 Dec 2026 09:42:06 UTC (61 KB)",
+      "abstract": "Abstract: In weight-space programming (WSP), a large language model (LLM) writes the weights of a small neural network by hand, without gradient descent. On tabular data, recent work finds that such networks are competitive with fitted learners, but it evaluates them on public benchmarks that the LLM may have memorised, so it cannot tell domain knowledge from recognition of the dataset. We test WSP on 9 binary classification tasks built from data recorded after the model's training cutoff (July-November 2026), each in a named version and in a blind version with scrambled, anonymous columns, plus a negative control. With 32 training rows, Claude Opus 5.5 writes networks whose ROC AUC is 0.046 higher with names than without, on 8/9 tasks (Wilcoxon p = 0.008; 0.086 after Holm correction over all 14 comparisons we report). Two other ways of using the same LLM show the same gain from names, and the negative control stays at chance: the knowledge carried by the description helps even when memorisation is impossible. The written networks are level with TabPFN v2. The same LLM predicting the test rows directly does better, on 9/9 tasks (+0.043 AUC). Two simpler designs that also keep the LLM out of inference are level with WSP: LLM-written rules weighed by a logistic regression (FeatLLM-style, -0.004) and a logistic regression trained on 200 rows labelled by the LLM (+0.006), both at or below WSP's cost. On this evidence, hand-written weights are a sound but not a superior way to compile an LLM's knowledge into a small offline model. Code, data, every written network and all agent transcripts are released. "
+    }
+  ],
+  "counts": {
+    "before": 338,
+    "after": 343,
+    "added": 5,
+    "related_added": 5,
+    "main_category_added": 0,
+    "arxiv_v1_in_window": 5,
+    "cross_platform_first_release": "unverified"
+  },
+  "original_worktree_sha256": {
+    "README.md": "593695c8d764ba83c3ea65d55a5a6d3d3fbbeb5a3e4c4a1906a6d6a48332bcd0",
+    "README_zh.md": "b3eac1a2f413cfa079a5aa4d74b4dfd6ecda58fd75461a2d013a0fd02a3f24b1",
+    "data/papers.json": "fa1b593478a52ee91b47aa4a61a03648af5136045136fa3af152c6d1def0e0c6",
+    "papers.bib": "c597a2d1546259baa8881fa6826d1fdee65e77080508d1e4ad526ec8f166f088",
+    "scripts/generate_catalog.py": "57aad6922c1df1606fc76a589244eec05247161401da9f3d1237eb28a62c90e7",
+    "data/literature_reviews/2026-10-18-current-status.md": "aad8be9ad2dfe0f6783bacdf98a28c4056c943afbebd9fa363c02add13966029"
+  },
+  "duplicates": [
+    {
+      "title": "DiZO sample heterogeneity",
+      "url": "https://arxiv.org/abs/2612.15221"
+    },
+    {
+      "title": "From Diagnosis to Repair",
+      "url": "https://arxiv.org/abs/2612.14947"
+    },
+    {
+      "title": "Sim-to-Real Policy Repair",
+      "url": "https://arxiv.org/abs/2612.17806"
+    }
+  ],
+  "excluded_or_record_only": [
+    {
+      "url": "https://learnprompting.org/docs/trainable/introduction",
+      "reason": "提示优化教程，非新增论文且提示核心排除"
+    },
+    {
+      "url": "https://www.weightspacelabs.ai/",
+      "reason": "机构介绍，非确认新增原始论文"
+    },
+    {
+      "url": "https://www.datacamp.com/tutorial/how-weight-space-programming-works",
+      "reason": "教程，非新增原始研究"
+    }
+  ],
+  "coverage": {
+    "queries": [
+      "zeroth-order LLM after:2026-12-12 before:2026-12-20",
+      "evolution strategies language after:2026-12-12 before:2026-12-20",
+      "weight-space programming after:2026-12-12 before:2026-12-20",
+      "site:openreview.net zeroth-order after:2026-12-12 before:2026-12-20",
+      "gradient-free language after:2026-12-12 before:2026-12-20",
+      "exact candidate titles on arXiv"
+    ],
+    "limitations": "Search-index coverage limited. No verified new OpenReview submission or direct LLM ES/ZO parameter optimizer. Original abstracts verified for all five; WISP and standard-library HTML method pages inspected, not all full texts. Code and venue unverified. No generic LM corpus or bulk conference lists."
+  },
+  "scope_notes": [
+    "WISP creates neural policy weights; no skill bank/retrieval/composition core established.",
+    "Tool Use paper uses skill as generic capability.",
+    "Standard Library supplies static weight algebra, not skill-policy co-evolution.",
+    "Agentic ESOpt explicit exception remains active."
+  ]
+}
